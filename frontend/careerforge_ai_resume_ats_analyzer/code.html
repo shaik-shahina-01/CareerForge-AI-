@@ -94,15 +94,16 @@
 <h1 class="font-display-lg text-[24px] text-primary tracking-tight">CareerForge AI</h1>
 </div>
 <nav class="hidden md:flex items-center gap-gutter">
-<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Roadmap</a>
-<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Resume</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Jobs</a>
-<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Hackathons</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_home_dashboard_refined/code.html">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_roadmap_navigation_refined/code.html">Roadmap</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="../careerforge_ai_resume_analyzer_navigation_refined/code.html">Resume</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_jobs_opportunities_hub/code.html">Jobs</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_live_test_interface_results/code.html">Mock Tests</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_application_tracker_analytics/code.html">Applications</a>
 </nav>
 <div class="flex items-center gap-4">
 <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-primary-container/10 p-2 rounded-full" data-icon="smart_toy">smart_toy</span>
-<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-primary-container/10 p-2 rounded-full" data-icon="account_circle">account_circle</span>
+<button id="logout-btn" title="Log out" class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:bg-primary-container/10 p-2 rounded-full">logout</button>
 </div>
 </header>
 <main class="mt-24 px-margin-desktop max-w-container-max mx-auto pb-gutter">
@@ -117,11 +118,19 @@
 <h2 class="font-headline-md text-headline-md text-on-surface mb-2">Architect Your Future</h2>
 <p class="font-body-md text-on-surface-variant max-w-lg mx-auto">Upload your resume for a high-fidelity ATS analysis and executive-tier optimization suggestions.</p>
 </div>
-<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-caps text-label-caps hover:brightness-110 transition-all flex items-center gap-2">
+<input id="resume-file" type="file" accept=".pdf,.docx" class="hidden"/>
+<button id="select-doc-btn" type="button" class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-caps text-label-caps hover:brightness-110 transition-all flex items-center gap-2">
                         Select Document
                         <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
 </button>
+<p id="resume-filename" class="text-xs font-label-caps text-primary mt-2 hidden"></p>
 <p class="text-xs font-label-caps text-on-surface-variant mt-2">PDF, DOCX (Max 10MB)</p>
+<div class="w-full max-w-lg mt-4">
+<textarea id="job-description" rows="3" placeholder="Optional: paste a job description to tailor the ATS match…" class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-sm text-on-surface focus:outline-none focus:border-primary transition-all"></textarea>
+</div>
+<button id="analyze-btn" type="button" class="bg-primary/10 border border-primary/30 text-primary px-8 py-3 rounded-full font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">auto_awesome</span> Analyze Resume
+</button>
 </div>
 </div>
 </section>
@@ -135,12 +144,12 @@
 <div class="relative flex items-center justify-center mb-6">
 <div class="radial-progress"></div>
 <div class="absolute flex flex-col items-center">
-<span class="font-display-lg text-display-lg text-primary">88</span>
+<span id="ats-score" class="font-display-lg text-display-lg text-primary">0</span>
 <span class="font-label-caps text-label-caps text-on-surface-variant">/ 100</span>
 </div>
 </div>
 <div class="shimmer-line w-full mb-4"></div>
-<p class="font-body-md text-on-surface-variant text-sm">Your resume exceeds <span class="text-primary">92%</span> of industry benchmarks for Executive roles.</p>
+<p id="resume-summary" class="font-body-md text-on-surface-variant text-sm">Upload a resume to generate your ATS analysis.</p>
 </div>
 <!-- Quick Analysis Reports -->
 <div class="glass-card p-gutter rounded-xl">
@@ -196,12 +205,15 @@
 <!-- Missing Skills -->
 <div class="glass-card p-gutter rounded-xl">
 <h3 class="font-label-caps text-label-caps text-primary mb-4 uppercase">Missing Critical Skills</h3>
-<div class="flex flex-wrap gap-2">
-<span class="px-3 py-1 rounded-full bg-error-container/20 border border-error/30 text-error text-[10px] font-label-caps">Strategic Planning</span>
-<span class="px-3 py-1 rounded-full bg-error-container/20 border border-error/30 text-error text-[10px] font-label-caps">Cross-functional Leadership</span>
-<span class="px-3 py-1 rounded-full bg-surface-variant/50 border border-outline-variant/30 text-on-surface-variant text-[10px] font-label-caps">Kubernetes</span>
-<span class="px-3 py-1 rounded-full bg-surface-variant/50 border border-outline-variant/30 text-on-surface-variant text-[10px] font-label-caps">P&amp;L Management</span>
+<div id="missing-keywords" class="flex flex-wrap gap-2"></div>
 </div>
+<div class="glass-card p-gutter rounded-xl">
+<h3 class="font-label-caps text-label-caps text-primary mb-4 uppercase">Matched Keywords</h3>
+<div id="matched-keywords" class="flex flex-wrap gap-2"></div>
+</div>
+<div class="glass-card p-gutter rounded-xl">
+<h3 class="font-label-caps text-label-caps text-primary mb-4 uppercase">Past Analyses</h3>
+<div id="history-list" class="space-y-2"></div>
 </div>
 </div>
 <!-- Right: Preview & Suggestions (8 cols) -->
@@ -253,7 +265,7 @@
 <span class="font-label-caps text-[10px] text-primary">AI RECOMMENDATIONS</span>
 </div>
 </div>
-<div class="p-6 overflow-y-auto custom-scrollbar flex-1 space-y-4">
+<div id="suggestions-list" class="p-6 overflow-y-auto custom-scrollbar flex-1 space-y-4">
 <!-- Suggestion Card 1 -->
 <div class="p-4 rounded-lg bg-surface/40 border border-primary/10 hover:border-primary/30 transition-all cursor-pointer group">
 <div class="flex items-center justify-between mb-2">
@@ -336,20 +348,143 @@
 <a class="font-body-md text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Executive Support</a>
 </div>
 </footer>
+<script src="../api.js"></script>
 <script>
-        // Micro-interaction for the radial chart count-up
-        document.addEventListener('DOMContentLoaded', () => {
-            const progress = document.querySelector('.radial-progress');
-            let count = 0;
-            const target = 88;
-            const interval = setInterval(() => {
-                if (count >= target) {
-                    clearInterval(interval);
-                } else {
-                    count++;
-                    progress.style.setProperty('--value', count);
-                }
-            }, 15);
+  if (requireAuth()) initResumePage();
+
+  function initResumePage() {
+    const logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) logoutBtn.addEventListener('click', logout);
+
+    const fileInput = document.getElementById('resume-file');
+    const selectBtn = document.getElementById('select-doc-btn');
+    const fileNameEl = document.getElementById('resume-filename');
+    const analyzeBtn = document.getElementById('analyze-btn');
+    const radial = document.querySelector('.radial-progress');
+
+    setScore(0);
+    renderSuggestions([]);
+    loadHistory();
+
+    selectBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) {
+        fileNameEl.textContent = fileInput.files[0].name;
+        fileNameEl.classList.remove('hidden');
+      }
+    });
+    analyzeBtn.addEventListener('click', analyze);
+
+    async function analyze() {
+      if (!fileInput.files.length) {
+        toastError(new Error('Please select a PDF or DOCX resume first.'));
+        return;
+      }
+      const fd = new FormData();
+      fd.append('file', fileInput.files[0]);
+      const jd = document.getElementById('job-description').value.trim();
+      if (jd) fd.append('job_description', jd);
+
+      setLoading(analyzeBtn, true, 'Analyzing…');
+      showSuggestionsLoading();
+      try {
+        const data = await apiUpload('/resume/analyze', fd);
+        renderAnalysis(data);
+        toastSuccess('Resume analyzed successfully.');
+        loadHistory();
+      } catch (err) {
+        toastError(err);
+        renderSuggestions([]);
+      } finally {
+        setLoading(analyzeBtn, false);
+      }
+    }
+
+    async function loadHistory() {
+      const list = document.getElementById('history-list');
+      try {
+        const items = await apiFetch('/resume/analyses');
+        list.innerHTML = '';
+        if (!items || !items.length) { list.appendChild(emptyState('No past analyses yet.', 'history')); return; }
+        items.forEach((a) => {
+          const row = document.createElement('button');
+          row.className = 'w-full text-left p-3 rounded-lg bg-surface/40 border border-primary/10 hover:border-primary/30 transition-all flex justify-between items-center';
+          const name = document.createElement('span');
+          name.className = 'text-sm text-on-surface truncate mr-2';
+          name.textContent = a.filename || 'Resume';
+          const score = document.createElement('span');
+          score.className = 'text-primary text-xs font-label-caps';
+          score.textContent = a.ats_score;
+          row.appendChild(name); row.appendChild(score);
+          row.addEventListener('click', () => openAnalysis(a.id));
+          list.appendChild(row);
         });
-    </script>
+      } catch (err) {
+        list.innerHTML = '';
+        list.appendChild(emptyState('Could not load history.', 'error'));
+      }
+    }
+
+    async function openAnalysis(id) {
+      try { renderAnalysis(await apiFetch('/resume/analyses/' + id)); }
+      catch (err) { toastError(err); }
+    }
+
+    function renderAnalysis(data) {
+      if (!data) return;
+      setScore(data.ats_score || 0);
+      document.getElementById('resume-summary').textContent = data.summary || 'Analysis complete.';
+      renderChips('missing-keywords', data.missing_keywords, 'missing');
+      renderChips('matched-keywords', data.matched_keywords, 'matched');
+      renderSuggestions(data.suggestions || []);
+    }
+
+    function setScore(value) {
+      const v = Math.max(0, Math.min(100, Math.round(value || 0)));
+      document.getElementById('ats-score').textContent = v;
+      if (!radial) return;
+      let count = 0;
+      radial.style.setProperty('--value', 0);
+      const step = () => { if (count >= v) return; count++; radial.style.setProperty('--value', count); requestAnimationFrame(step); };
+      step();
+    }
+
+    function renderChips(containerId, items, kind) {
+      const c = document.getElementById(containerId);
+      c.innerHTML = '';
+      if (!items || !items.length) { c.innerHTML = '<span class="text-xs text-on-surface-variant">None</span>'; return; }
+      items.forEach((k) => {
+        const s = document.createElement('span');
+        s.className = kind === 'missing'
+          ? 'px-3 py-1 rounded-full bg-error-container/20 border border-error/30 text-error text-[10px] font-label-caps'
+          : 'px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-[10px] font-label-caps';
+        s.textContent = k;
+        c.appendChild(s);
+      });
+    }
+
+    function showSuggestionsLoading() {
+      document.getElementById('suggestions-list').innerHTML =
+        '<div class="cf-empty-state"><span class="cf-spinner" style="width:22px;height:22px;border:2px solid #f3d5a6;border-right-color:transparent;border-radius:50%;display:inline-block;animation:cf-spin .6s linear infinite;"></span><p>Analyzing your resume… this can take 5–10 seconds.</p></div>';
+    }
+
+    function renderSuggestions(items) {
+      const c = document.getElementById('suggestions-list');
+      c.innerHTML = '';
+      if (!items || !items.length) { c.appendChild(emptyState('Run an analysis to see AI recommendations.', 'auto_awesome')); return; }
+      items.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-lg bg-surface/40 border border-primary/10 hover:border-primary/30 transition-all';
+        const head = document.createElement('div');
+        head.className = 'flex items-center justify-between mb-2';
+        head.innerHTML = '<span class="text-[10px] font-label-caps text-primary">SUGGESTION ' + (i + 1) + '</span><span class="material-symbols-outlined text-primary text-xs">bolt</span>';
+        const p = document.createElement('p');
+        p.className = 'text-sm text-on-surface-variant';
+        p.textContent = s;
+        card.appendChild(head); card.appendChild(p);
+        c.appendChild(card);
+      });
+    }
+  }
+</script>
 </body></html>
