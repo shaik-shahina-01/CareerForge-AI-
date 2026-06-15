@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerForge AI | Career Roadmap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0B1020;
+            color: #e8e1dc;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(21, 19, 16, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(214, 185, 140, 0.1);
+            box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.05);
+        }
+
+        .gold-shimmer {
+            background: linear-gradient(90deg, transparent, #d6b98c, transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .ai-orb {
+            background: radial-gradient(circle, #d6b98c 0%, transparent 70%);
+            filter: blur(4px);
+        }
+
+        .vertical-line-gold {
+            background: linear-gradient(to bottom, #d6b98c, rgba(214, 185, 140, 0.1));
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#e1c296",
+                        "on-primary-fixed-variant": "#584320",
+                        "on-surface-variant": "#d0c5b7",
+                        "primary-fixed-dim": "#e0c295",
+                        "surface-container-low": "#1e1b18",
+                        "on-primary": "#3f2d0c",
+                        "on-tertiary": "#243048",
+                        "on-secondary-container": "#cfb086",
+                        "inverse-surface": "#e8e1dc",
+                        "inverse-primary": "#715b35",
+                        "inverse-on-surface": "#33302c",
+                        "outline": "#998f83",
+                        "surface-dim": "#151310",
+                        "on-secondary-fixed-variant": "#594321",
+                        "on-secondary": "#402d0d",
+                        "surface-variant": "#373431",
+                        "tertiary-fixed": "#d8e2ff",
+                        "surface-container-high": "#2c2926",
+                        "surface-tint": "#e0c295",
+                        "primary-container": "#d6b98c",
+                        "on-background": "#e8e1dc",
+                        "on-tertiary-container": "#404c65",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#cdd9f8",
+                        "secondary": "#e1c296",
+                        "on-primary-container": "#5e4925",
+                        "primary": "#f3d5a6",
+                        "on-primary-fixed": "#271900",
+                        "on-error": "#690005",
+                        "background": "#151310",
+                        "surface-bright": "#3c3935",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#ffddb0",
+                        "on-secondary-fixed": "#281800",
+                        "secondary-container": "#594321",
+                        "on-tertiary-fixed-variant": "#3b4760",
+                        "primary-fixed": "#fddeaf",
+                        "outline-variant": "#4d463b",
+                        "surface-container": "#221f1c",
+                        "tertiary-container": "#b1bddb",
+                        "on-tertiary-fixed": "#0f1b32",
+                        "surface": "#151310",
+                        "tertiary-fixed-dim": "#bac6e5",
+                        "on-surface": "#e8e1dc",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#373431",
+                        "surface-container-lowest": "#100e0b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Hanken Grotesk"],
+                        "label-caps": ["JetBrains Mono"],
+                        "display-lg-mobile": ["Hanken Grotesk"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "500"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto bg-surface/80 backdrop-blur-md border-b border-outline-variant/10 shadow-sm transition-all duration-300 ease-in-out sticky">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-display-lg-mobile md:text-headline-md text-primary tracking-tight">CareerForge AI</span>
+<div class="hidden md:flex items-center gap-6"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Roadmap</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Resume</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Jobs</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Mock Tests</a></div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">smart_toy</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">account_circle</button>
+</div>
+</nav>
+<!-- Background Decoration -->
+<div class="fixed inset-0 pointer-events-none z-0">
+</div>
+<main class="relative z-10 pt-32 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Header & Selection Panel -->
+<header class="mb-16">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Career Roadmap Architect</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-12">Define your ambition. Our AI engine constructs the most efficient path to mastery using real-market signals and executive-level skill frameworks.</p>
+<div class="glass-card rounded-xl p-unit-4 md:p-gutter grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Skill Selection -->
+<div>
+<label class="font-label-caps text-label-caps text-primary mb-3 block">TARGET DOMAINS</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border border-primary text-primary font-body-md text-sm bg-primary/10 transition-all hover:bg-primary/20">AI/ML Engineering</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-body-md text-sm hover:border-primary/50 transition-all">Web Architecture</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-body-md text-sm hover:border-primary/50 transition-all">UX Strategy</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-body-md text-sm hover:border-primary/50 transition-all">DevOps</button>
+<button class="px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant font-body-md text-sm hover:border-primary/50 transition-all">Product Management</button>
+</div>
+</div>
+<!-- Career Goal -->
+<div>
+<label class="font-label-caps text-label-caps text-primary mb-3 block">ASPIRATIONAL ROLE</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 appearance-none focus:outline-none focus:border-primary transition-all text-on-surface">
+<option>Senior AI Solutions Architect</option>
+<option>Lead Full-Stack Developer</option>
+<option>Principal UX Designer</option>
+<option>CTO / Technical Founder</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Roadmap Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left: Roadmap Visualizer -->
+<section class="lg:col-span-8">
+<div class="flex items-center gap-4 mb-8">
+<h2 class="font-headline-md text-headline-md text-on-surface">Personalized Trajectory</h2>
+<div class="h-[1px] flex-grow bg-outline-variant/30"></div>
+</div>
+<div class="relative pl-8 md:pl-16">
+<!-- Progress Line -->
+<div class="absolute left-4 md:left-8 top-0 bottom-0 w-[2px] bg-outline-variant/20 rounded-full"></div>
+<div class="absolute left-4 md:left-8 top-0 h-[45%] w-[2px] vertical-line-gold rounded-full">
+<div class="ai-orb w-4 h-4 absolute -left-[7px] bottom-0"></div>
+</div>
+<!-- Level: Beginner -->
+<div class="mb-16 relative group">
+<div class="absolute -left-12 md:-left-20 top-2 w-8 h-8 rounded-full border border-primary bg-background flex items-center justify-center text-primary font-label-caps text-[10px] z-20 group-hover:scale-110 transition-transform">01</div>
+<div class="glass-card rounded-xl p-gutter group-hover:border-primary/30 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-secondary">BEGINNER FOUNDATION</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded text-[10px] font-bold">COMPLETED</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Neural Network Fundamentals</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Master the mathematical core of modern AI: backpropagation, gradient descent, and basic matrix calculus for deep learning.</p>
+<div class="flex gap-3">
+<div class="w-1/3 h-1 bg-primary/20 rounded-full overflow-hidden">
+<div class="w-full h-full bg-primary"></div>
+</div>
+<div class="w-1/3 h-1 bg-primary/20 rounded-full overflow-hidden">
+<div class="w-full h-full bg-primary"></div>
+</div>
+<div class="w-1/3 h-1 bg-primary/20 rounded-full overflow-hidden">
+<div class="w-full h-full bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Level: Intermediate -->
+<div class="mb-16 relative group">
+<div class="absolute -left-12 md:-left-20 top-2 w-8 h-8 rounded-full border border-outline-variant bg-background flex items-center justify-center text-on-surface-variant font-label-caps text-[10px] z-20 group-hover:border-primary group-hover:text-primary transition-all">02</div>
+<div class="glass-card rounded-xl p-gutter border-l-4 border-l-primary group-hover:border-primary/40 transition-colors">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-primary">INTERMEDIATE MASTERY</span>
+<span class="flex items-center gap-1 text-primary text-[10px] font-bold uppercase tracking-widest"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Active Path</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Transformer Architectures &amp; LLMs</h3>
+<p class="font-body-md text-on-surface-variant mb-6">Deep dive into attention mechanisms, tokenization, and fine-tuning techniques for custom LLM implementations.</p>
+<div class="flex gap-3">
+<div class="w-1/3 h-1 bg-primary/20 rounded-full overflow-hidden">
+<div class="w-3/4 h-full bg-primary gold-shimmer"></div>
+</div>
+<div class="w-1/3 h-1 bg-outline-variant/20 rounded-full"></div>
+<div class="w-1/3 h-1 bg-outline-variant/20 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Level: Advanced -->
+<div class="relative group opacity-60 hover:opacity-100 transition-opacity">
+<div class="absolute -left-12 md:-left-20 top-2 w-8 h-8 rounded-full border border-outline-variant bg-background flex items-center justify-center text-on-surface-variant font-label-caps text-[10px] z-20">03</div>
+<div class="glass-card rounded-xl p-gutter">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant">ADVANCED EXECUTION</span>
+<span class="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest">Locked</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Multi-Agent Systems &amp; Deployment</h3>
+<p class="font-body-md text-on-surface-variant">Orchestrating complex AI workflows with AutoGen, CrewAI, and production-grade MLOps pipelines.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right: Contextual Insights -->
+<aside class="lg:col-span-4 space-y-gutter">
+<!-- Weekly Tasks -->
+<div class="glass-card rounded-xl p-unit-4">
+<h4 class="font-label-caps text-label-caps text-primary mb-6 flex items-center justify-between">
+                        WEEKLY SPRINT
+                        <span class="material-symbols-outlined text-sm">calendar_today</span>
+</h4>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<button class="mt-1 w-5 h-5 rounded border border-primary flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'wght' 700;">check</span>
+</button>
+<div>
+<p class="font-body-md text-sm text-on-surface">Optimize Attention Layer</p>
+<p class="text-[12px] text-on-surface-variant">Exercise in PyTorch</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<button class="mt-1 w-5 h-5 rounded border border-outline-variant hover:border-primary transition-colors"></button>
+<div>
+<p class="font-body-md text-sm text-on-surface">Read "Attention is All You Need"</p>
+<p class="text-[12px] text-on-surface-variant">Core research paper</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<button class="mt-1 w-5 h-5 rounded border border-outline-variant hover:border-primary transition-colors"></button>
+<div>
+<p class="font-body-md text-sm text-on-surface">Implement BPE Tokenizer</p>
+<p class="text-[12px] text-on-surface-variant">Python scratch build</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Resources Recommendations -->
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-4">CURATED RESOURCES</h4>
+<div class="space-y-3">
+<a class="block glass-card rounded-lg p-unit-3 hover:border-primary/50 transition-all group" href="#">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">auto_stories</span>
+<span class="font-body-md text-sm text-on-surface">DeepLearning.AI Specialization</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</a>
+<a class="block glass-card rounded-lg p-unit-3 hover:border-primary/50 transition-all group" href="#">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">terminal</span>
+<span class="font-body-md text-sm text-on-surface">Hugging Face NLP Course</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</a>
+<div class="relative overflow-hidden rounded-lg mt-6 aspect-video">
+<img class="w-full h-full object-cover" data-alt="A high-end cinematic visualization of neural network connections glowing in champagne gold against a deep obsidian background. The lighting is moody and atmospheric, resembling a luxury tech advertisement. The composition is clean and minimalist, highlighting the precision of the AI-driven roadmap for career growth." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUPE2-UL0hXzZKiuEczseax6Mh9dxb6BZv7EhxMWiIoiBImPKGLhrXjLLLnNVKuaG9zYVkgUatRSWsYDGDsEWDG_y1aWdGdle9bCZihyBGAjruL8cDMN3eMJ0Kh_Y_uX1OeQRDcWBbsoNW5tDuXb9ZNXiUgVJki4_mPZC3by3vIBwC5zfTX87wIwHRHXl7FMnGtCNKwqaMaEeISXg2T9BKe2kpItN1fqsDP0uIFduZCf5taZq4IrX2w5ZUpYVN09WwY_vSTvGCpUw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="font-label-caps text-[10px] text-primary bg-primary/20 px-2 py-1 rounded">FEATURED WEBINAR</span>
+<p class="font-body-md text-xs mt-2 text-white font-medium">The Future of Agentic AI</p>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Progress Tracking -->
+<div class="glass-card rounded-xl p-unit-4 border-dashed border-primary/20">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-caps text-label-caps text-on-surface">REAL-TIME VELOCITY</span>
+</div>
+<div class="flex items-end gap-1 h-12 mb-4">
+<div class="w-full h-[30%] bg-outline-variant/30 rounded-t-sm"></div>
+<div class="w-full h-[45%] bg-outline-variant/30 rounded-t-sm"></div>
+<div class="w-full h-[70%] bg-primary/50 rounded-t-sm"></div>
+<div class="w-full h-[90%] bg-primary rounded-t-sm gold-shimmer"></div>
+<div class="w-full h-[40%] bg-outline-variant/30 rounded-t-sm"></div>
+<div class="w-full h-[55%] bg-outline-variant/30 rounded-t-sm"></div>
+</div>
+<p class="text-[12px] text-on-surface-variant">Your learning pace is <span class="text-primary font-bold">24% faster</span> than the median target for senior-level transition.</p>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-unit-8 px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-surface-container-lowest border-t border-outline-variant/5">
+<div class="flex flex-col items-center md:items-start mb-6 md:mb-0">
+<span class="font-label-caps text-label-caps text-primary mb-2">CAREERFORGE AI</span>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80 hover:opacity-100 transition-opacity">© 2024 CareerForge AI. The Silent Architect.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Executive Support</a>
+</div>
+</footer>
+<script>
+        // Micro-interactions for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 100);
+            });
+        });
+
+        // Simple checkbox toggle simulation
+        document.querySelectorAll('.space-y-4 button').forEach(check => {
+            check.addEventListener('click', function() {
+                const icon = this.querySelector('.material-symbols-outlined');
+                if (icon) {
+                    this.innerHTML = '';
+                    this.classList.remove('border-primary');
+                    this.classList.add('border-outline-variant');
+                } else {
+                    this.innerHTML = '<span class="material-symbols-outlined text-xs" style="font-variation-settings: \'wght\' 700;">check</span>';
+                    this.classList.add('border-primary');
+                    this.classList.remove('border-outline-variant');
+                }
+            });
+        });
+    </script>
+</body></html>

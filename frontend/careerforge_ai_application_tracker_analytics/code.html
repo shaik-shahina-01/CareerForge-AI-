@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Application Tracker | CareerForge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#281800",
+                    "surface-dim": "#151310",
+                    "primary-container": "#d6b98c",
+                    "on-primary": "#3f2d0c",
+                    "tertiary": "#cdd9f8",
+                    "on-primary-fixed-variant": "#584320",
+                    "surface-container-high": "#2c2926",
+                    "surface-variant": "#373431",
+                    "on-tertiary": "#243048",
+                    "tertiary-fixed-dim": "#bac6e5",
+                    "surface-bright": "#3c3935",
+                    "on-tertiary-container": "#404c65",
+                    "surface-container-low": "#1e1b18",
+                    "secondary": "#e1c296",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed": "#0f1b32",
+                    "on-secondary-container": "#cfb086",
+                    "on-primary-fixed": "#271900",
+                    "background": "#151310",
+                    "surface-tint": "#e0c295",
+                    "inverse-on-surface": "#33302c",
+                    "surface-container-highest": "#373431",
+                    "outline": "#998f83",
+                    "inverse-surface": "#e8e1dc",
+                    "secondary-fixed": "#ffddb0",
+                    "inverse-primary": "#715b35",
+                    "secondary-container": "#594321",
+                    "surface-container": "#221f1c",
+                    "primary-fixed": "#fddeaf",
+                    "primary": "#f3d5a6",
+                    "on-surface-variant": "#d0c5b7",
+                    "outline-variant": "#4d463b",
+                    "surface-container-lowest": "#100e0b",
+                    "primary-fixed-dim": "#e0c295",
+                    "tertiary-container": "#b1bddb",
+                    "on-primary-container": "#5e4925",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#e1c296",
+                    "on-secondary": "#402d0d",
+                    "tertiary-fixed": "#d8e2ff",
+                    "on-secondary-fixed-variant": "#594321",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed-variant": "#3b4760",
+                    "surface": "#151310",
+                    "on-error": "#690005",
+                    "on-background": "#e8e1dc",
+                    "on-surface": "#e8e1dc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.75rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Hanken Grotesk"],
+                    "display": ["Hanken Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["JetBrains Mono"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #151310;
+            color: #e8e1dc;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(34, 31, 28, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(214, 185, 140, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(214, 185, 140, 0.3);
+            transform: translateY(-2px);
+        }
+        .kanban-column::-webkit-scrollbar {
+            width: 4px;
+        }
+        .kanban-column::-webkit-scrollbar-thumb {
+            background: rgba(214, 185, 140, 0.1);
+            border-radius: 10px;
+        }
+        .ai-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(214, 185, 140, 0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .active-nav-underline {
+            position: relative;
+        }
+        .active-nav-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #f3d5a6;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 shadow-sm">
+<div class="flex justify-between items-center h-20 px-8 lg:px-16 max-w-[1440px] mx-auto">
+<div class="text-headline-md font-headline font-medium tracking-wider text-primary">CareerForge AI</div>
+<div class="hidden md:flex items-center space-gap-8 gap-x-8">
+<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Roadmap</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Resume</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-primary border-b-2 border-primary pb-1" href="#">Jobs</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Hackathons</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Mock Tests</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="settings">settings</span>
+<div class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant/20 overflow-hidden">
+<img alt="Executive Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgZhHHFv5QN1OfkYKnVDX4-G2hdDPscxS8if9XHplrP_n_nsl7qfJSiEAbPbZC7kzbAZTehjqzKZI3qv9eMHCLuJf0zMXLRZraSARzpJQLlgw0_27VJN2KHaODxV65-6dK7hECe7fEB1OyRvjgLcGjlyF1sb0LvXL_2JWvt77yhzDxnBNk-KawK7rAYKD6f3_U1W6vGaw6oL7w7ul8RgArXfDrFrjcDxjNLWcVVSDgrr3x_7qTrTod2O6Rdv8gY2xtECIcaxgVxtA"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-28 pb-12 px-8 lg:px-16 max-w-[1440px] mx-auto min-h-screen">
+<!-- Header -->
+<header class="mb-12">
+<h1 class="font-headline text-4xl md:text-5xl font-semibold text-on-surface mb-2 tracking-tight">Application Tracker</h1>
+<p class="font-body text-on-surface-variant text-lg">Manage your professional pipeline with AI-driven insights.</p>
+</header>
+<!-- Analytics Overview -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+<div class="glass-card p-6 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">Total Applications</p>
+<h3 class="text-3xl font-display font-medium text-primary">42</h3>
+</div>
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="40" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-[10px] font-label text-primary">75%</span>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">Interview Calls</p>
+<h3 class="text-3xl font-display font-medium text-secondary">12</h3>
+</div>
+<div class="w-16 h-8 flex items-end gap-1">
+<div class="w-2 bg-secondary/20 h-4 rounded-t-sm"></div>
+<div class="w-2 bg-secondary/40 h-6 rounded-t-sm"></div>
+<div class="w-2 bg-secondary/60 h-5 rounded-t-sm"></div>
+<div class="w-2 bg-secondary h-8 rounded-t-sm"></div>
+</div>
+</div>
+<div class="glass-card p-6 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">Offers Received</p>
+<h3 class="text-3xl font-display font-medium text-primary">03</h3>
+</div>
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="glass-card p-6 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">Selection Rate</p>
+<h3 class="text-3xl font-display font-medium text-on-surface">28%</h3>
+</div>
+<div class="text-green-400 flex items-center text-sm font-label">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span>+4%</span>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-8">
+<!-- Kanban Board -->
+<div class="col-span-12 xl:col-span-9">
+<div class="flex overflow-x-auto gap-6 pb-6 kanban-column">
+<!-- Column: Saved -->
+<div class="min-w-[280px] flex-1">
+<div class="flex items-center justify-between mb-4 px-2">
+<h4 class="font-label text-xs font-semibold uppercase tracking-tighter text-on-surface-variant">Saved (8)</h4>
+<span class="material-symbols-outlined text-on-surface-variant text-sm cursor-pointer" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="space-y-4">
+<div class="glass-card p-4 rounded-lg cursor-pointer hover:border-primary/40 group">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-[10px] px-2 py-0.5 rounded bg-surface-container text-on-surface-variant">Full-time</span>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity" data-icon="drag_indicator">drag_indicator</span>
+</div>
+<h5 class="font-medium text-on-surface">Senior Product Designer</h5>
+<p class="text-sm text-on-surface-variant mb-4">Linear</p>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<span>Saved 2d ago</span>
+<div class="flex items-center gap-1 text-primary">
+<span class="status-dot bg-primary"></span>
+<span>Match 94%</span>
+</div>
+</div>
+</div>
+<div class="glass-card p-4 rounded-lg cursor-pointer hover:border-primary/40 group border-dashed border-outline-variant/30 bg-transparent flex flex-col items-center justify-center py-8">
+<span class="material-symbols-outlined text-outline-variant mb-2" data-icon="add_circle">add_circle</span>
+<span class="text-xs font-label text-outline-variant">Add Application</span>
+</div>
+</div>
+</div>
+<!-- Column: Applied -->
+<div class="min-w-[280px] flex-1">
+<div class="flex items-center justify-between mb-4 px-2">
+<h4 class="font-label text-xs font-semibold uppercase tracking-tighter text-on-surface-variant">Applied (15)</h4>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="filter_list">filter_list</span>
+</div>
+<div class="space-y-4">
+<div class="glass-card p-4 rounded-lg cursor-pointer border-l-4 border-l-secondary">
+<h5 class="font-medium text-on-surface">Staff Engineer</h5>
+<p class="text-sm text-on-surface-variant mb-4">Anthropic</p>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<span>Applied 5d ago</span>
+<div class="flex items-center gap-1 text-secondary">
+<span class="status-dot bg-secondary"></span>
+<span>AI Screening</span>
+</div>
+</div>
+</div>
+<div class="glass-card p-4 rounded-lg cursor-pointer">
+<h5 class="font-medium text-on-surface">Lead AI Architect</h5>
+<p class="text-sm text-on-surface-variant mb-4">DeepMind</p>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<span>Applied 1w ago</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="status-dot bg-outline"></span>
+<span>Reviewing</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Shortlisted -->
+<div class="min-w-[280px] flex-1">
+<div class="flex items-center justify-between mb-4 px-2">
+<h4 class="font-label text-xs font-semibold uppercase tracking-tighter text-on-surface-variant">Shortlisted (4)</h4>
+</div>
+<div class="space-y-4">
+<div class="glass-card p-4 rounded-lg cursor-pointer border-l-4 border-l-primary scale-[1.02] shadow-xl">
+<h5 class="font-medium text-on-surface">UX Strategy Director</h5>
+<p class="text-sm text-on-surface-variant mb-4">Airbnb</p>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<span>Shortlisted yesterday</span>
+<div class="flex items-center gap-1 text-primary">
+<span class="status-dot bg-primary"></span>
+<span>Priority</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Tech Interview -->
+<div class="min-w-[280px] flex-1">
+<div class="flex items-center justify-between mb-4 px-2">
+<h4 class="font-label text-xs font-semibold uppercase tracking-tighter text-on-surface-variant">Tech Interview (2)</h4>
+</div>
+<div class="space-y-4">
+<div class="glass-card p-4 rounded-lg cursor-pointer">
+<h5 class="font-medium text-on-surface">Senior Frontend Dev</h5>
+<p class="text-sm text-on-surface-variant mb-2">Vercel</p>
+<div class="bg-surface-container-high p-2 rounded text-[10px] text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-xs" data-icon="event">event</span>
+                                    Oct 24, 10:00 AM PST
+                                </div>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<span>Round 2/4</span>
+<div class="flex items-center gap-1 text-primary">
+<span class="status-dot bg-primary"></span>
+<span>Upcoming</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Offer -->
+<div class="min-w-[280px] flex-1">
+<div class="flex items-center justify-between mb-4 px-2">
+<h4 class="font-label text-xs font-semibold uppercase tracking-tighter text-on-surface-variant">Offer (1)</h4>
+</div>
+<div class="space-y-4">
+<div class="glass-card p-4 rounded-lg cursor-pointer bg-primary/5 border-primary/20">
+<h5 class="font-medium text-primary">Product Lead</h5>
+<p class="text-sm text-on-surface-variant mb-4">Stripe</p>
+<div class="flex items-center justify-between text-[11px] text-outline">
+<span>Expires in 3d</span>
+<div class="flex items-center gap-1 text-green-400">
+<span class="status-dot bg-green-400"></span>
+<span>Received</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Referral Tracking Section -->
+<section class="mt-12">
+<h2 class="font-headline text-2xl font-medium text-on-surface mb-6">Referral Pipeline</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-card p-5 rounded-xl border-l-2 border-l-outline-variant">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="person_search">person_search</span>
+</div>
+<div>
+<h6 class="text-sm font-medium">David Chen</h6>
+<p class="text-xs text-on-surface-variant">Google • Software Eng</p>
+</div>
+<span class="ml-auto text-[10px] font-label px-2 py-1 bg-surface-container rounded text-outline-variant">REQUESTED</span>
+</div>
+</div>
+<div class="glass-card p-5 rounded-xl border-l-2 border-l-secondary">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img alt="Referrer" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0ZnvDzRchg-RUntx6dAohnoLyGIauSdUnD6tPvx8wyaKEeTtLhGC1rrGbLUB51ek81IKCRxJRd24Ixw2zHSFTl2wcT3cNc9ZctpEi27LmhiCAMQywDZBSa9cdBc7drvE-zTelh1xdB9pq2eZmvMWYQqFjvGKzqs250MZQk8SCcAdFuYO2_Qgx_N2H5Iw-NfobKbrH7N94mMUWC2x5PUIjZwAip0o9TWNb5hQV-XpuC0fuMYKBdGZkmSQ6GuXZCjAmX7x8hH_yYMI"/>
+</div>
+<div>
+<h6 class="text-sm font-medium">Sarah Miller</h6>
+<p class="text-xs text-on-surface-variant">Tesla • Designer</p>
+</div>
+<span class="ml-auto text-[10px] font-label px-2 py-1 bg-secondary-container text-on-secondary-container rounded">IN REVIEW</span>
+</div>
+</div>
+<div class="glass-card p-5 rounded-xl border-l-2 border-l-primary">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img alt="Referrer" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvkOqzPWBTohKrw1bVa9fhkM32wd9fY4G2LHXGJet3eERqwLx1gjO5qfBsn_zo-QzxD38HTrQDth3Ooi2lNCaL2LGPVQ1ABoBUF4updPaC56U6MzZsikJSsLLQFd9vvnQSqaBnpBNOxeFsMsioFCGflUu-8-tgEd8kQQFXi0TV2evf-sLddkoxk_Z72p2HVnEEYWwkquL3_TyAMNZ0fvHkHZJ6WJNTTwnuPKyJsonscV1HfXxwzErcuD6DoZ_oAnUHmbiKsqX4bRA"/>
+</div>
+<div>
+<h6 class="text-sm font-medium">Marcus Aurelius</h6>
+<p class="text-xs text-on-surface-variant">Apple • VP Eng</p>
+</div>
+<span class="ml-auto text-[10px] font-label px-2 py-1 bg-primary/20 text-primary rounded">REFERRED</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Detail Panel -->
+<aside class="col-span-12 xl:col-span-3 space-y-8">
+<!-- Notifications Center -->
+<div class="glass-card p-6 rounded-xl">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-headline text-lg font-medium text-on-surface">Intelligence</h4>
+<span class="text-[10px] font-label text-primary bg-primary/10 px-2 py-1 rounded">2 NEW</span>
+</div>
+<div class="space-y-4">
+<div class="flex gap-3 pb-4 border-b border-outline-variant/10">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary shrink-0"></div>
+<div>
+<p class="text-sm text-on-surface font-medium">Referral Approved</p>
+<p class="text-xs text-on-surface-variant">Marcus Aurelius just referred you for the VP Eng role at Apple.</p>
+<span class="text-[10px] text-outline-variant mt-2 block">14m ago</span>
+</div>
+</div>
+<div class="flex gap-3 pb-4 border-b border-outline-variant/10">
+<div class="mt-1 w-2 h-2 rounded-full bg-primary shrink-0"></div>
+<div>
+<p class="text-sm text-on-surface font-medium">Interview Invite</p>
+<p class="text-xs text-on-surface-variant">Vercel sent a calendar invite for your Technical Interview.</p>
+<span class="text-[10px] text-outline-variant mt-2 block">2h ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Focused Application Detail -->
+<div class="glass-card p-6 rounded-xl">
+<h4 class="font-headline text-lg font-medium text-on-surface mb-6">Application Status</h4>
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center p-2">
+<img alt="Company Logo" class="w-full h-full object-contain filter grayscale invert brightness-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSZuXxWS72U6sV9dVZtgN0ebBPrlKSItnM6g1KiTKksqzdgAqcWhPfgO8AfPjy6lDKE56qBCWJgKkHn-sl2_yrBiP4CfOFWeOgVAfRA9Hcwrt9Ff4MVW47JgOzrlsaUyIQFuLq16SsGjIak_atTbUkIfNofzWlhoWUmHE7HtQEXlqMSCruHs2v8EWKHLqPvPWxWs5g3Ja9ardzrr8-siQkIVAfZLBqtJo0D6RILuHQFqDbSVPoufmVBhOVZahY4ihfql95HKvdU-Q"/>
+</div>
+<div>
+<h5 class="text-on-surface font-medium">UX Strategy Director</h5>
+<p class="text-sm text-on-surface-variant">Airbnb • San Francisco</p>
+</div>
+</div>
+<!-- Timeline -->
+<div class="relative pl-6 space-y-8 before:content-[''] before:absolute before:left-2 before:top-1 before:bottom-1 before:w-[1px] before:bg-outline-variant/30">
+<div class="relative">
+<div class="absolute -left-[22px] top-1 w-4 h-4 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-primary" data-icon="check" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<p class="text-xs font-label text-primary">OCT 12</p>
+<p class="text-sm text-on-surface">Application Submitted</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[22px] top-1 w-4 h-4 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-primary" data-icon="check" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<p class="text-xs font-label text-primary">OCT 15</p>
+<p class="text-sm text-on-surface">Recruiter Screening</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[22px] top-1 w-4 h-4 rounded-full bg-surface-container border border-primary flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+</div>
+<p class="text-xs font-label text-on-surface-variant">OCT 20</p>
+<p class="text-sm text-on-surface">Hiring Manager Interview</p>
+<p class="text-[11px] text-on-surface-variant mt-1">Pending feedback from Sarah J.</p>
+</div>
+</div>
+<!-- AI Analytics -->
+<div class="mt-12 pt-8 border-t border-outline-variant/10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="psychology">psychology</span>
+<h5 class="text-sm font-label font-semibold text-primary uppercase tracking-widest">AI Analytics</h5>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg relative overflow-hidden group">
+<div class="absolute inset-0 ai-shimmer opacity-30"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-end mb-4">
+<p class="text-xs text-on-surface-variant">Success Probability</p>
+<p class="text-xl font-display font-semibold text-primary">82%</p>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden mb-6">
+<div class="h-full bg-primary" style="width: 82%"></div>
+</div>
+<p class="text-xs font-medium text-on-surface mb-2">Missing Key Skills:</p>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] px-2 py-1 bg-error-container/20 text-error rounded border border-error/10">Service Design</span>
+<span class="text-[10px] px-2 py-1 bg-error-container/20 text-error rounded border border-error/10">Executive Leadership</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/5 py-12">
+<div class="flex flex-col md:flex-row justify-between items-center px-16 max-w-[1440px] mx-auto gap-8">
+<div class="text-headline-md font-headline text-primary opacity-80">CareerForge AI</div>
+<div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+<a class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Security</a>
+<a class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Accessibility</a>
+</div>
+<p class="font-body text-body-md text-on-surface-variant text-center md:text-right">© 2024 CareerForge AI. The Silent Architect of Professional Success.</p>
+</div>
+</footer>
+<!-- FAB (Suppressed on this deep dashboard view according to logic, but here as a placeholder for main intent) -->
+<script>
+        // Micro-interactions for Kanban cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.98)';
+            });
+            card.addEventListener('mouseup', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+        });
+
+        // Atmospheric shimmer logic or dynamic data could be added here
+    </script>
+</body></html>

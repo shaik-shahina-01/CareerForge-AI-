@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CareerForge AI | Live Test Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-container": "#404c65",
+                        "inverse-surface": "#e8e1dc",
+                        "surface": "#151310",
+                        "surface-tint": "#e0c295",
+                        "secondary": "#e1c296",
+                        "tertiary-container": "#b1bddb",
+                        "on-tertiary": "#243048",
+                        "tertiary-fixed-dim": "#bac6e5",
+                        "on-secondary-fixed-variant": "#594321",
+                        "inverse-primary": "#715b35",
+                        "surface-container-high": "#2c2926",
+                        "secondary-fixed": "#ffddb0",
+                        "tertiary": "#cdd9f8",
+                        "surface-container-low": "#1e1b18",
+                        "surface-container-lowest": "#100e0b",
+                        "surface-variant": "#373431",
+                        "on-secondary-container": "#cfb086",
+                        "on-secondary": "#402d0d",
+                        "outline-variant": "#4d463b",
+                        "secondary-fixed-dim": "#e1c296",
+                        "on-surface-variant": "#d0c5b7",
+                        "on-error": "#690005",
+                        "surface-container": "#221f1c",
+                        "primary-fixed": "#fddeaf",
+                        "on-primary-fixed-variant": "#584320",
+                        "surface-bright": "#3c3935",
+                        "primary-container": "#d6b98c",
+                        "primary-fixed-dim": "#e0c295",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#271900",
+                        "on-tertiary-fixed-variant": "#3b4760",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#0f1b32",
+                        "on-surface": "#e8e1dc",
+                        "secondary-container": "#594321",
+                        "inverse-on-surface": "#33302c",
+                        "on-secondary-fixed": "#281800",
+                        "tertiary-fixed": "#d8e2ff",
+                        "primary": "#f3d5a6",
+                        "on-primary-container": "#5e4925",
+                        "on-primary": "#3f2d0c",
+                        "background": "#151310",
+                        "outline": "#998f83",
+                        "on-background": "#e8e1dc",
+                        "surface-dim": "#151310",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#373431"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Hanken Grotesk"],
+                        "display": ["Hanken Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0b1020; /* Brand override for deep navy foundation */
+            color: #e8e1dc;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(21, 19, 16, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(214, 185, 140, 0.1);
+        }
+        .glass-card:hover {
+            border: 1px solid rgba(214, 185, 140, 0.25);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(243, 213, 166, 0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .radial-glow {
+            background: radial-gradient(circle at center, rgba(243, 213, 166, 0.15) 0%, transparent 70%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-hidden">
+<!-- TopNavBar (Shared Component Identity) -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 shadow-sm">
+<div class="flex justify-between items-center h-16 px-8 max-w-[1440px] mx-auto w-full">
+<div class="flex items-center gap-6">
+<span class="text-headline-md font-headline font-medium text-primary tracking-[0.02em]">CareerForge AI</span>
+<div class="hidden md:flex h-1 w-px bg-outline-variant/30"></div>
+<div class="hidden md:flex items-center gap-4">
+<span class="font-label text-label-caps text-on-surface-variant/60">Live Assessment</span>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-primary text-sm">timer</span>
+<span class="font-label text-primary text-sm font-medium" id="timer">14:22</span>
+</div>
+</div>
+</div>
+<div class="flex-1 max-w-md mx-8">
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-primary h-full shimmer" style="width: 40%"></div>
+</div>
+<div class="flex justify-between mt-1 px-1">
+<span class="text-[10px] font-label text-on-surface-variant/40">PROGRESS</span>
+<span class="text-[10px] font-label text-primary">40% COMPLETE</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 text-label-caps font-headline text-on-surface-variant hover:text-primary transition-colors active:scale-95">Sign In</button>
+<button class="px-5 py-2.5 bg-primary text-on-primary font-headline font-medium rounded-lg hover:bg-primary-container transition-all active:scale-95">Go Premium</button>
+</div>
+</div>
+</header>
+<main class="flex-1 pt-16 flex overflow-hidden">
+<!-- Left Sidebar: Question Navigator -->
+<aside class="w-80 border-r border-outline-variant/10 bg-surface-container-lowest/50 flex flex-col">
+<div class="p-6 border-b border-outline-variant/10">
+<h3 class="font-headline text-on-surface text-sm font-medium uppercase tracking-widest mb-4">Question Navigator</h3>
+<div class="flex gap-4 mb-6">
+<div class="flex items-center gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(243,213,166,0.5)]"></div>
+<span class="text-[10px] font-label text-on-surface-variant">Active</span>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-surface-container-highest"></div>
+<span class="text-[10px] font-label text-on-surface-variant">Pending</span>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></div>
+<span class="text-[10px] font-label text-on-surface-variant">Flagged</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 scrollbar-hide">
+<div class="grid grid-cols-5 gap-2">
+<!-- Dynamic Question Grid Generation -->
+<script>
+                        const grid = document.querySelector('.grid');
+                        for(let i=1; i<=50; i++) {
+                            const btn = document.createElement('button');
+                            btn.className = `h-10 rounded text-[11px] font-label transition-all flex items-center justify-center border border-outline-variant/10 `;
+                            if (i === 21) {
+                                btn.classList.add('bg-primary', 'text-on-primary', 'shadow-[0_0_12px_rgba(243,213,166,0.3)]', 'border-primary');
+                            } else if (i < 20) {
+                                btn.classList.add('bg-surface-container-highest/50', 'text-on-surface-variant');
+                            } else if ([5, 12, 18].includes(i)) {
+                                btn.classList.add('bg-on-tertiary-container/30', 'text-tertiary', 'border-tertiary/20');
+                            } else {
+                                btn.classList.add('bg-surface-container-lowest', 'text-on-surface-variant/40');
+                            }
+                            btn.innerText = i.toString().padStart(2, '0');
+                            grid.appendChild(btn);
+                        }
+                    </script>
+</div>
+</div>
+</aside>
+<!-- Center: Active Question Area -->
+<section class="flex-1 flex flex-col relative radial-glow">
+<div class="flex-1 overflow-y-auto p-12 max-w-4xl mx-auto w-full">
+<div class="flex items-center gap-4 mb-8">
+<span class="font-label text-primary bg-primary/10 px-3 py-1 rounded border border-primary/20 text-sm">Question 21</span>
+<span class="text-on-surface-variant/60 text-sm">Data Structures &amp; Algorithms</span>
+</div>
+<div class="glass-card p-10 rounded-xl mb-12 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary/50"></div>
+<h2 class="text-display-lg-mobile md:text-headline-md font-headline leading-relaxed text-on-surface mb-8">
+                        Explain the time complexity of the provided recursive function for calculating Fibonacci numbers without memoization. Why does it scale exponentially?
+                    </h2>
+<div class="bg-surface-container-lowest p-6 rounded-lg font-label text-sm text-on-tertiary-container border border-outline-variant/20 mb-8 overflow-x-auto">
+<pre><code>function fib(n) {
+  if (n &lt;= 1) return n;
+  return fib(n - 1) + fib(n - 2);
+}</code></pre>
+</div>
+<div class="space-y-4">
+<button class="w-full text-left p-6 rounded-lg glass-card group transition-all hover:bg-primary/5 active:scale-[0.99] border border-outline-variant/10 flex items-center gap-4">
+<span class="w-8 h-8 rounded border border-outline-variant/30 flex items-center justify-center font-label text-xs text-on-surface-variant group-hover:border-primary group-hover:text-primary">A</span>
+<span class="text-body-md text-on-surface-variant">O(n) - It visits each node once in the recursion tree.</span>
+</button>
+<button class="w-full text-left p-6 rounded-lg glass-card group transition-all hover:bg-primary/5 active:scale-[0.99] border border-primary/40 bg-primary/5 flex items-center gap-4 shadow-[inset_0_0_20px_rgba(243,213,166,0.05)]">
+<span class="w-8 h-8 rounded border border-primary flex items-center justify-center font-label text-xs text-primary">B</span>
+<span class="text-body-md text-on-surface">O(2^n) - Each call generates two more calls, doubling the work at each depth.</span>
+</button>
+<button class="w-full text-left p-6 rounded-lg glass-card group transition-all hover:bg-primary/5 active:scale-[0.99] border border-outline-variant/10 flex items-center gap-4">
+<span class="w-8 h-8 rounded border border-outline-variant/30 flex items-center justify-center font-label text-xs text-on-surface-variant group-hover:border-primary group-hover:text-primary">C</span>
+<span class="text-body-md text-on-surface-variant">O(log n) - The recursive depth is logarithmic due to the subtraction.</span>
+</button>
+<button class="w-full text-left p-6 rounded-lg glass-card group transition-all hover:bg-primary/5 active:scale-[0.99] border border-outline-variant/10 flex items-center gap-4">
+<span class="w-8 h-8 rounded border border-outline-variant/30 flex items-center justify-center font-label text-xs text-on-surface-variant group-hover:border-primary group-hover:text-primary">D</span>
+<span class="text-body-md text-on-surface-variant">O(n log n) - Combined linear and logarithmic growth patterns.</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<button class="flex items-center gap-2 text-on-tertiary-container hover:text-tertiary transition-colors group">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">flag</span>
+<span class="text-sm font-label uppercase tracking-widest">Flag Question</span>
+</button>
+</div>
+</div>
+<!-- Bottom Bar Navigation -->
+<div class="h-20 border-t border-outline-variant/10 bg-surface-container-lowest/80 backdrop-blur-xl px-12 flex items-center justify-between">
+<button class="flex items-center gap-2 px-6 py-2.5 rounded-lg border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95">
+<span class="material-symbols-outlined">arrow_back</span>
+<span class="font-headline text-sm">Previous</span>
+</button>
+<div class="flex items-center gap-4">
+<button class="px-8 py-3 bg-error-container text-on-error-container rounded-lg font-headline font-semibold text-sm hover:brightness-110 transition-all active:scale-95" id="showResultsBtn">
+                        Submit Test
+                    </button>
+<button class="flex items-center gap-2 px-8 py-3 bg-primary text-on-primary rounded-lg font-headline font-semibold text-sm hover:bg-primary-container transition-all active:scale-95 shadow-[0_4px_20px_rgba(243,213,166,0.2)]">
+<span>Next</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Results Dashboard Overlay (Hidden by default) -->
+<div class="fixed inset-0 z-[100] bg-background/95 backdrop-blur-2xl flex items-center justify-center p-8 opacity-0 pointer-events-none transition-all duration-700" id="resultsOverlay">
+<div class="max-w-5xl w-full h-[870px] glass-card rounded-3xl flex flex-col overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.8)] border-primary/20">
+<!-- Header -->
+<div class="p-10 border-b border-outline-variant/10 flex justify-between items-center">
+<div>
+<span class="font-label text-label-caps text-primary mb-2 block">ASSESSMENT COMPLETED</span>
+<h1 class="text-headline-md font-headline text-on-surface">Technical Assessment Performance</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-3 rounded-full bg-surface-container-high hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+<button class="p-3 rounded-full bg-surface-container-high hover:bg-surface-container-highest transition-colors" id="closeResults">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-10 grid grid-cols-12 gap-10">
+<!-- Left: Big Score & Stats -->
+<div class="col-span-12 lg:col-span-4 space-y-10">
+<div class="flex flex-col items-center text-center p-8 bg-surface-container-low rounded-2xl border border-outline-variant/10">
+<div class="relative w-48 h-48 mb-6">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-high" cx="96" cy="96" fill="none" r="88" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary shimmer" cx="96" cy="96" fill="none" r="88" stroke="currentColor" stroke-dasharray="552.9" stroke-dashoffset="66.3" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-5xl font-headline font-bold text-primary">88%</span>
+<span class="text-xs font-label text-on-surface-variant/60 uppercase">Final Score</span>
+</div>
+</div>
+<h4 class="text-xl font-headline text-on-surface font-medium mb-1">Excellent</h4>
+<p class="text-body-md text-on-surface-variant/60">Top 5% of candidates this month</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<span class="text-xs font-label text-on-surface-variant/40 block mb-1">ACCURACY</span>
+<span class="text-2xl font-headline text-primary">92%</span>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<span class="text-xs font-label text-on-surface-variant/40 block mb-1">TIME TAKEN</span>
+<span class="text-2xl font-headline text-on-surface">45m</span>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<span class="text-xs font-label text-on-surface-variant/40 block mb-1">CORRECT</span>
+<span class="text-2xl font-headline text-secondary">44</span>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<span class="text-xs font-label text-on-surface-variant/40 block mb-1">INCORRECT</span>
+<span class="text-2xl font-headline text-error">04</span>
+</div>
+</div>
+</div>
+<!-- Right: AI Analytics & Recommendations -->
+<div class="col-span-12 lg:col-span-8 space-y-10">
+<div class="glass-card p-8 rounded-2xl">
+<h3 class="flex items-center gap-2 font-headline text-lg text-primary mb-6">
+<span class="material-symbols-outlined">analytics</span>
+                            AI Competency Analysis
+                        </h3>
+<div class="grid md:grid-cols-2 gap-10 items-center">
+<div class="relative aspect-square max-w-[300px] mx-auto">
+<!-- Mock Radar Chart -->
+<svg class="w-full h-full text-outline-variant/30" viewbox="0 0 100 100">
+<polygon fill="none" points="50,5 95,35 80,90 20,90 5,35" stroke="currentColor" stroke-width="1"></polygon>
+<polygon fill="none" points="50,25 75,45 65,75 35,75 25,45" stroke="currentColor" stroke-width="0.5"></polygon>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="50" y1="50" y2="5"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="95" y1="50" y2="35"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="80" y1="50" y2="90"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="20" y1="50" y2="90"></line>
+<line stroke="currentColor" stroke-width="0.5" x1="50" x2="5" y1="50" y2="35"></line>
+<polygon fill="rgba(214, 185, 140, 0.2)" points="50,15 90,40 70,85 30,80 15,30" stroke="#f3d5a6" stroke-width="2"></polygon>
+</svg>
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 text-[10px] font-label text-on-surface-variant">ALGORITHMS</div>
+<div class="absolute top-1/3 -right-6 text-[10px] font-label text-on-surface-variant">DESIGN</div>
+<div class="absolute bottom-0 -right-2 text-[10px] font-label text-on-surface-variant">LOGIC</div>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="text-sm font-headline text-on-surface">Interview Readiness Score</span>
+<span class="text-sm font-label text-primary">85%</span>
+</div>
+<div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 85%"></div>
+</div>
+</div>
+<div class="p-4 bg-surface-container rounded-xl border border-primary/10">
+<p class="text-xs text-on-surface-variant italic">"You excel in asymptotic analysis and recursive logic. Focus on strengthening dynamic programming patterns to reach 95% readiness."</p>
+</div>
+</div>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-6">
+<div class="p-6 bg-surface-container-low border border-outline-variant/10 rounded-2xl">
+<h4 class="font-headline text-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">school</span>
+                                Learning Path
+                            </h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                    Advanced Memoization Techniques
+                                </li>
+<li class="flex items-center gap-3 text-xs text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                    Tree &amp; Graph Traversal Mastery
+                                </li>
+<li class="flex items-center gap-3 text-xs text-on-surface-variant/40">
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest"></span>
+                                    System Scalability Basics
+                                </li>
+</ul>
+</div>
+<div class="p-6 bg-surface-container-low border border-outline-variant/10 rounded-2xl flex flex-col justify-between">
+<div>
+<h4 class="font-headline text-sm text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">workspace_premium</span>
+                                    Next Milestone
+                                </h4>
+<p class="text-xs text-on-surface-variant mb-4">Complete the 'Distributed Systems' track to unlock Tier-1 company referrals.</p>
+</div>
+<button class="w-full py-2.5 bg-surface-container-high rounded text-xs font-label text-primary border border-primary/20 hover:bg-primary/10 transition-colors">START MODULE</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Buttons -->
+<div class="p-8 border-t border-outline-variant/10 bg-surface-container-low flex justify-end gap-4">
+<button class="px-8 py-3 rounded-lg border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95 font-headline font-semibold text-sm">
+                    Review Answers
+                </button>
+<button class="px-8 py-3 bg-primary text-on-primary rounded-lg font-headline font-semibold text-sm hover:bg-primary-container transition-all active:scale-95 shadow-[0_4px_20px_rgba(243,213,166,0.2)]">
+                    Return to Dashboard
+                </button>
+</div>
+</div>
+</div>
+<!-- UI Interaction Scripts -->
+<script>
+        const resultsBtn = document.getElementById('showResultsBtn');
+        const resultsOverlay = document.getElementById('resultsOverlay');
+        const closeResults = document.getElementById('closeResults');
+
+        resultsBtn.addEventListener('click', () => {
+            resultsOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            resultsOverlay.classList.add('opacity-100', 'pointer-events-auto');
+        });
+
+        closeResults.addEventListener('click', () => {
+            resultsOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+            resultsOverlay.classList.add('opacity-0', 'pointer-events-none');
+        });
+
+        // Simple Countdown Timer
+        let time = 14 * 60 + 22;
+        const timerDisplay = document.getElementById('timer');
+        setInterval(() => {
+            if (time > 0) {
+                time--;
+                const m = Math.floor(time / 60);
+                const s = time % 60;
+                timerDisplay.textContent = `${m}:${s.toString().padStart(2, '0')}`;
+            }
+        }, 1000);
+    </script>
+</body></html>
