@@ -214,3 +214,28 @@ function emptyState(message, icon = "inbox") {
     `<p style="font-size:14px;">${message}</p>`;
   return wrap;
 }
+
+/*
+ * Toggle a "Demo data — no live AI" badge inside `anchorEl`.
+ * Used when an AI response has is_demo=true (DEMO_MODE on the backend).
+ */
+function setDemoBadge(anchorEl, isDemo) {
+  if (!anchorEl) return;
+  let badge = anchorEl.querySelector(".cf-demo-badge");
+  if (!isDemo) {
+    if (badge) badge.remove();
+    return;
+  }
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "cf-demo-badge";
+    badge.style.cssText =
+      "display:inline-flex;align-items:center;gap:6px;margin:4px 0;padding:4px 10px;" +
+      "border:1px solid #f3d5a6;border-radius:9999px;background:rgba(243,213,166,.12);" +
+      "color:#f3d5a6;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600;";
+    badge.innerHTML =
+      '<span class="material-symbols-outlined" style="font-size:14px;">science</span>' +
+      "Demo data — no live AI";
+    anchorEl.prepend(badge);
+  }
+}

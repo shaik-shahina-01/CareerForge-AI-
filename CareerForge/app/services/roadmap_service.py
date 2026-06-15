@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.models.roadmap import Roadmap
 from app.models.user import User
 from app.schemas.roadmap import RoadmapGenerateRequest, RoadmapStep
@@ -9,6 +10,8 @@ from app.utils.ai_client import (
     generate_json_completion,
 )
 from app.utils.exceptions import BadRequestException, NotFoundException
+
+settings = get_settings()
 
 
 class RoadmapService:
@@ -50,6 +53,7 @@ class RoadmapService:
         db.add(roadmap)
         db.commit()
         db.refresh(roadmap)
+        roadmap.is_demo = settings.demo_mode
         return roadmap
 
     @staticmethod

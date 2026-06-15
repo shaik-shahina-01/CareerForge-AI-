@@ -48,6 +48,7 @@ class ResumeService:
         db.add(analysis)
         db.commit()
         db.refresh(analysis)
+        analysis.is_demo = settings.demo_mode
         return analysis
 
     @staticmethod

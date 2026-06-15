@@ -363,6 +363,7 @@
     function renderTest(test) {
       const area = document.getElementById('test-area');
       area.innerHTML = '';
+      setDemoBadge(area, test.is_demo);
       const nav = document.getElementById('question-nav');
       nav.innerHTML = '';
       let qNum = 0;

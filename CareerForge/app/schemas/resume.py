@@ -19,6 +19,7 @@ class ResumeAnalysisResponse(BaseModel):
     matched_keywords: list[str] = []
     summary: str | None = None
     job_description: str | None = None
+    is_demo: bool = False
     created_at: datetime
 
 

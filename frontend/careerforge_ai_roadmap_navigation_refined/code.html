@@ -391,6 +391,7 @@
       if (!data) return;
       const info = document.getElementById('roadmap-info');
       info.classList.remove('hidden');
+      setDemoBadge(info, data.is_demo);
       document.getElementById('roadmap-title').textContent = data.title || 'Your Roadmap';
       document.getElementById('roadmap-summary').textContent = data.summary || '';
       document.getElementById('roadmap-duration').textContent =

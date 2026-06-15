@@ -24,6 +24,7 @@ class MockTestResponse(BaseModel):
     id: int
     level: str
     sections: dict[str, list[MockTestQuestionResponse]]
+    is_demo: bool = False
     created_at: datetime
 
 

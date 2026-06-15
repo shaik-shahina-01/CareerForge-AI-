@@ -101,12 +101,127 @@ async def _call_anthropic(prompt: str, system_prompt: str) -> str:
     return response.content[0].text
 
 
+def _demo_payload(error_context: str) -> dict[str, Any]:
+    """Return realistic sample data when DEMO_MODE is enabled (no live AI)."""
+    if error_context == "roadmap":
+        return {
+            "title": "Full-Stack Web Development Roadmap",
+            "summary": "A beginner-friendly path from web fundamentals to deploying full-stack apps, focused on JavaScript, React, and Node.",
+            "estimated_duration_weeks": 24,
+            "steps": [
+                {
+                    "order": 1,
+                    "title": "Web Fundamentals: HTML, CSS & the DOM",
+                    "description": "Build static, accessible pages and understand how the browser renders them.",
+                    "duration_weeks": 3,
+                    "skills_gained": ["HTML5", "CSS3", "Flexbox/Grid", "Accessibility"],
+                    "resources": ["MDN Web Docs", "freeCodeCamp Responsive Web Design"],
+                    "milestones": ["Ship a responsive personal portfolio page"],
+                },
+                {
+                    "order": 2,
+                    "title": "JavaScript & ES6+",
+                    "description": "Master language fundamentals, async/await, and fetch for talking to APIs.",
+                    "duration_weeks": 5,
+                    "skills_gained": ["JavaScript", "ES6 modules", "Async/Await", "Fetch API"],
+                    "resources": ["javascript.info", "Eloquent JavaScript"],
+                    "milestones": ["Build a weather app that consumes a public API"],
+                },
+                {
+                    "order": 3,
+                    "title": "Front-End with React",
+                    "description": "Learn components, hooks, and state management to build interactive UIs.",
+                    "duration_weeks": 6,
+                    "skills_gained": ["React", "Hooks", "Component design", "Client routing"],
+                    "resources": ["React official docs", "Epic React (free intro)"],
+                    "milestones": ["Build a multi-page React dashboard with routing"],
+                },
+                {
+                    "order": 4,
+                    "title": "Back-End with Node & Express",
+                    "description": "Design REST APIs, handle auth, and connect to a database.",
+                    "duration_weeks": 5,
+                    "skills_gained": ["Node.js", "Express", "REST APIs", "JWT auth"],
+                    "resources": ["Node.js docs", "The Odin Project: Node"],
+                    "milestones": ["Build a JWT-secured CRUD API"],
+                },
+                {
+                    "order": 5,
+                    "title": "Databases & Persistence",
+                    "description": "Model data and run queries with PostgreSQL and an ORM.",
+                    "duration_weeks": 3,
+                    "skills_gained": ["PostgreSQL", "SQL", "ORM (Prisma/SQLAlchemy)", "Migrations"],
+                    "resources": ["PostgreSQL Tutorial", "Prisma docs"],
+                    "milestones": ["Add a relational schema to your API"],
+                },
+                {
+                    "order": 6,
+                    "title": "Deploy & Ship",
+                    "description": "Containerize, set up CI/CD, and deploy a full-stack app to the cloud.",
+                    "duration_weeks": 2,
+                    "skills_gained": ["Docker", "CI/CD", "Cloud deploy", "Env config"],
+                    "resources": ["Docker Getting Started", "Render/Vercel docs"],
+                    "milestones": ["Deploy a live full-stack project with a custom domain"],
+                },
+            ],
+        }
+    if error_context == "resume analysis":
+        return {
+            "ats_score": 78,
+            "suggestions": [
+                "Add a concise professional summary at the top tailored to the target role.",
+                "Quantify impact with metrics (e.g. 'cut latency 35%') instead of duties.",
+                "Mirror key terms from the job description, especially 'Python' and 'REST APIs'.",
+                "Use a single-column, ATS-friendly layout without tables or text boxes.",
+                "Move the skills section above experience so scanners catch keywords early.",
+            ],
+            "missing_keywords": ["Docker", "CI/CD", "PostgreSQL", "unit testing"],
+            "matched_keywords": ["Python", "FastAPI", "React", "REST APIs"],
+            "summary": "Strong technical foundation and relevant stack. Tightening keyword alignment and adding measurable outcomes would push this resume into the top tier for backend roles.",
+        }
+    if error_context == "mock test":
+        def _q(prefix: str, base: str) -> list[dict[str, Any]]:
+            return [
+                {
+                    "id": f"{prefix}_1",
+                    "question_text": f"[Sample] {base} question 1 — choose the best answer.",
+                    "options": ["Option A", "Option B", "Option C", "Option D"],
+                    "correct_option": "A",
+                },
+                {
+                    "id": f"{prefix}_2",
+                    "question_text": f"[Sample] {base} question 2 — choose the best answer.",
+                    "options": ["Option A", "Option B", "Option C", "Option D"],
+                    "correct_option": "B",
+                },
+                {
+                    "id": f"{prefix}_3",
+                    "question_text": f"[Sample] {base} question 3 — choose the best answer.",
+                    "options": ["Option A", "Option B", "Option C", "Option D"],
+                    "correct_option": "C",
+                },
+            ]
+
+        return {
+            "sections": {
+                "aptitude": _q("apt", "Aptitude"),
+                "reasoning": _q("reas", "Logical reasoning"),
+                "coding": _q("cod", "Coding"),
+                "verbal": _q("verb", "Verbal ability"),
+            }
+        }
+    return {}
+
+
 async def generate_json_completion(
     prompt: str,
     system_prompt: str,
     error_context: str = "response",
 ) -> dict[str, Any]:
     """Call the configured AI provider and return parsed JSON."""
+    if settings.demo_mode:
+        logger.info("DEMO_MODE enabled — returning sample %s data", error_context)
+        return _demo_payload(error_context)
     try:
         if settings.ai_provider == "anthropic":
             raw = await _call_anthropic(prompt, system_prompt)

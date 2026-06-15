@@ -35,6 +35,7 @@ def _to_test_response(test) -> MockTestResponse:
         id=test.id,
         level=test.level,
         sections=mapped_sections,
+        is_demo=getattr(test, "is_demo", False),
         created_at=test.created_at
     )
 

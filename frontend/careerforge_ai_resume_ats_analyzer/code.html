@@ -433,7 +433,9 @@
     function renderAnalysis(data) {
       if (!data) return;
       setScore(data.ats_score || 0);
-      document.getElementById('resume-summary').textContent = data.summary || 'Analysis complete.';
+      const summaryEl = document.getElementById('resume-summary');
+      setDemoBadge(summaryEl.parentElement, data.is_demo);
+      summaryEl.textContent = data.summary || 'Analysis complete.';
       renderChips('missing-keywords', data.missing_keywords, 'missing');
       renderChips('matched-keywords', data.matched_keywords, 'matched');
       renderSuggestions(data.suggestions || []);
