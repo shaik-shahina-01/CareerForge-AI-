@@ -133,9 +133,13 @@
 <span class="text-[10px] font-label text-primary">40% COMPLETE</span>
 </div>
 </div>
-<div class="flex items-center gap-4">
-<button class="px-4 py-2 text-label-caps font-headline text-on-surface-variant hover:text-primary transition-colors active:scale-95">Sign In</button>
-<button class="px-5 py-2.5 bg-primary text-on-primary font-headline font-medium rounded-lg hover:bg-primary-container transition-all active:scale-95">Go Premium</button>
+<div class="flex items-center gap-3">
+<a class="hidden lg:inline px-2 py-2 text-sm font-headline text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_home_dashboard_refined/code.html">Home</a>
+<a class="hidden lg:inline px-2 py-2 text-sm font-headline text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_roadmap_navigation_refined/code.html">Roadmap</a>
+<a class="hidden lg:inline px-2 py-2 text-sm font-headline text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_resume_analyzer_navigation_refined/code.html">Resume</a>
+<a class="hidden lg:inline px-2 py-2 text-sm font-headline text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_jobs_opportunities_hub/code.html">Jobs</a>
+<a class="hidden lg:inline px-2 py-2 text-sm font-headline text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_application_tracker_analytics/code.html">Applications</a>
+<button id="logout-btn" class="px-5 py-2.5 bg-primary text-on-primary font-headline font-medium rounded-lg hover:bg-primary-container transition-all active:scale-95">Log out</button>
 </div>
 </div>
 </header>
@@ -160,88 +164,21 @@
 </div>
 </div>
 <div class="flex-1 overflow-y-auto p-4 scrollbar-hide">
-<div class="grid grid-cols-5 gap-2">
-<!-- Dynamic Question Grid Generation -->
-<script>
-                        const grid = document.querySelector('.grid');
-                        for(let i=1; i<=50; i++) {
-                            const btn = document.createElement('button');
-                            btn.className = `h-10 rounded text-[11px] font-label transition-all flex items-center justify-center border border-outline-variant/10 `;
-                            if (i === 21) {
-                                btn.classList.add('bg-primary', 'text-on-primary', 'shadow-[0_0_12px_rgba(243,213,166,0.3)]', 'border-primary');
-                            } else if (i < 20) {
-                                btn.classList.add('bg-surface-container-highest/50', 'text-on-surface-variant');
-                            } else if ([5, 12, 18].includes(i)) {
-                                btn.classList.add('bg-on-tertiary-container/30', 'text-tertiary', 'border-tertiary/20');
-                            } else {
-                                btn.classList.add('bg-surface-container-lowest', 'text-on-surface-variant/40');
-                            }
-                            btn.innerText = i.toString().padStart(2, '0');
-                            grid.appendChild(btn);
-                        }
-                    </script>
-</div>
+<div id="question-nav" class="grid grid-cols-5 gap-2"></div>
+<div id="history-panel" class="mt-8 space-y-2"></div>
 </div>
 </aside>
 <!-- Center: Active Question Area -->
 <section class="flex-1 flex flex-col relative radial-glow">
 <div class="flex-1 overflow-y-auto p-12 max-w-4xl mx-auto w-full">
-<div class="flex items-center gap-4 mb-8">
-<span class="font-label text-primary bg-primary/10 px-3 py-1 rounded border border-primary/20 text-sm">Question 21</span>
-<span class="text-on-surface-variant/60 text-sm">Data Structures &amp; Algorithms</span>
-</div>
-<div class="glass-card p-10 rounded-xl mb-12 relative overflow-hidden">
-<div class="absolute top-0 left-0 w-1 h-full bg-primary/50"></div>
-<h2 class="text-display-lg-mobile md:text-headline-md font-headline leading-relaxed text-on-surface mb-8">
-                        Explain the time complexity of the provided recursive function for calculating Fibonacci numbers without memoization. Why does it scale exponentially?
-                    </h2>
-<div class="bg-surface-container-lowest p-6 rounded-lg font-label text-sm text-on-tertiary-container border border-outline-variant/20 mb-8 overflow-x-auto">
-<pre><code>function fib(n) {
-  if (n &lt;= 1) return n;
-  return fib(n - 1) + fib(n - 2);
-}</code></pre>
-</div>
-<div class="space-y-4">
-<button class="w-full text-left p-6 rounded-lg glass-card group transition-all hover:bg-primary/5 active:scale-[0.99] border border-outline-variant/10 flex items-center gap-4">
-<span class="w-8 h-8 rounded border border-outline-variant/30 flex items-center justify-center font-label text-xs text-on-surface-variant group-hover:border-primary group-hover:text-primary">A</span>
-<span class="text-body-md text-on-surface-variant">O(n) - It visits each node once in the recursion tree.</span>
-</button>
-<button class="w-full text-left p-6 rounded-lg glass-card group transition-all hover:bg-primary/5 active:scale-[0.99] border border-primary/40 bg-primary/5 flex items-center gap-4 shadow-[inset_0_0_20px_rgba(243,213,166,0.05)]">
-<span class="w-8 h-8 rounded border border-primary flex items-center justify-center font-label text-xs text-primary">B</span>
-<span class="text-body-md text-on-surface">O(2^n) - Each call generates two more calls, doubling the work at each depth.</span>
-</button>
-<button class="w-full text-left p-6 rounded-lg glass-card group transition-all hover:bg-primary/5 active:scale-[0.99] border border-outline-variant/10 flex items-center gap-4">
-<span class="w-8 h-8 rounded border border-outline-variant/30 flex items-center justify-center font-label text-xs text-on-surface-variant group-hover:border-primary group-hover:text-primary">C</span>
-<span class="text-body-md text-on-surface-variant">O(log n) - The recursive depth is logarithmic due to the subtraction.</span>
-</button>
-<button class="w-full text-left p-6 rounded-lg glass-card group transition-all hover:bg-primary/5 active:scale-[0.99] border border-outline-variant/10 flex items-center gap-4">
-<span class="w-8 h-8 rounded border border-outline-variant/30 flex items-center justify-center font-label text-xs text-on-surface-variant group-hover:border-primary group-hover:text-primary">D</span>
-<span class="text-body-md text-on-surface-variant">O(n log n) - Combined linear and logarithmic growth patterns.</span>
-</button>
-</div>
-</div>
-<div class="flex items-center justify-between">
-<button class="flex items-center gap-2 text-on-tertiary-container hover:text-tertiary transition-colors group">
-<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform">flag</span>
-<span class="text-sm font-label uppercase tracking-widest">Flag Question</span>
-</button>
-</div>
+<div id="test-area" class="space-y-8"></div>
 </div>
 <!-- Bottom Bar Navigation -->
 <div class="h-20 border-t border-outline-variant/10 bg-surface-container-lowest/80 backdrop-blur-xl px-12 flex items-center justify-between">
-<button class="flex items-center gap-2 px-6 py-2.5 rounded-lg border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95">
-<span class="material-symbols-outlined">arrow_back</span>
-<span class="font-headline text-sm">Previous</span>
-</button>
-<div class="flex items-center gap-4">
-<button class="px-8 py-3 bg-error-container text-on-error-container rounded-lg font-headline font-semibold text-sm hover:brightness-110 transition-all active:scale-95" id="showResultsBtn">
+<span id="test-status" class="font-label text-sm text-on-surface-variant/60">Generate a test to begin.</span>
+<button class="px-8 py-3 bg-primary text-on-primary rounded-lg font-headline font-semibold text-sm hover:bg-primary-container transition-all active:scale-95 shadow-[0_4px_20px_rgba(243,213,166,0.2)] disabled:opacity-40 disabled:cursor-not-allowed" id="showResultsBtn" disabled>
                         Submit Test
                     </button>
-<button class="flex items-center gap-2 px-8 py-3 bg-primary text-on-primary rounded-lg font-headline font-semibold text-sm hover:bg-primary-container transition-all active:scale-95 shadow-[0_4px_20px_rgba(243,213,166,0.2)]">
-<span>Next</span>
-<span class="material-symbols-outlined">arrow_forward</span>
-</button>
-</div>
 </div>
 </section>
 </main>
@@ -274,31 +211,14 @@
 <circle class="text-primary shimmer" cx="96" cy="96" fill="none" r="88" stroke="currentColor" stroke-dasharray="552.9" stroke-dashoffset="66.3" stroke-linecap="round" stroke-width="12"></circle>
 </svg>
 <div class="absolute inset-0 flex flex-col items-center justify-center">
-<span class="text-5xl font-headline font-bold text-primary">88%</span>
+<span id="result-score" class="text-5xl font-headline font-bold text-primary">0%</span>
 <span class="text-xs font-label text-on-surface-variant/60 uppercase">Final Score</span>
 </div>
 </div>
 <h4 class="text-xl font-headline text-on-surface font-medium mb-1">Excellent</h4>
 <p class="text-body-md text-on-surface-variant/60">Top 5% of candidates this month</p>
 </div>
-<div class="grid grid-cols-2 gap-4">
-<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
-<span class="text-xs font-label text-on-surface-variant/40 block mb-1">ACCURACY</span>
-<span class="text-2xl font-headline text-primary">92%</span>
-</div>
-<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
-<span class="text-xs font-label text-on-surface-variant/40 block mb-1">TIME TAKEN</span>
-<span class="text-2xl font-headline text-on-surface">45m</span>
-</div>
-<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
-<span class="text-xs font-label text-on-surface-variant/40 block mb-1">CORRECT</span>
-<span class="text-2xl font-headline text-secondary">44</span>
-</div>
-<div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
-<span class="text-xs font-label text-on-surface-variant/40 block mb-1">INCORRECT</span>
-<span class="text-2xl font-headline text-error">04</span>
-</div>
-</div>
+<div id="result-sections" class="grid grid-cols-2 gap-4"></div>
 </div>
 <!-- Right: AI Analytics & Recommendations -->
 <div class="col-span-12 lg:col-span-8 space-y-10">
@@ -379,38 +299,198 @@
 <button class="px-8 py-3 rounded-lg border border-outline-variant/20 text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95 font-headline font-semibold text-sm">
                     Review Answers
                 </button>
-<button class="px-8 py-3 bg-primary text-on-primary rounded-lg font-headline font-semibold text-sm hover:bg-primary-container transition-all active:scale-95 shadow-[0_4px_20px_rgba(243,213,166,0.2)]">
+<a href="../careerforge_ai_home_dashboard_refined/code.html" class="px-8 py-3 bg-primary text-on-primary rounded-lg font-headline font-semibold text-sm hover:bg-primary-container transition-all active:scale-95 shadow-[0_4px_20px_rgba(243,213,166,0.2)]">
                     Return to Dashboard
-                </button>
+                </a>
 </div>
 </div>
 </div>
-<!-- UI Interaction Scripts -->
+<script src="../api.js"></script>
 <script>
-        const resultsBtn = document.getElementById('showResultsBtn');
-        const resultsOverlay = document.getElementById('resultsOverlay');
-        const closeResults = document.getElementById('closeResults');
+  if (requireAuth()) initMockTestPage();
 
-        resultsBtn.addEventListener('click', () => {
-            resultsOverlay.classList.remove('opacity-0', 'pointer-events-none');
-            resultsOverlay.classList.add('opacity-100', 'pointer-events-auto');
+  function initMockTestPage() {
+    document.getElementById('logout-btn').addEventListener('click', logout);
+    const overlay = document.getElementById('resultsOverlay');
+    const closeBtn = document.getElementById('closeResults');
+    if (closeBtn) closeBtn.addEventListener('click', closeOverlay);
+    const submitBtn = document.getElementById('showResultsBtn');
+    submitBtn.addEventListener('click', submit);
+
+    let currentTest = null;
+    let answers = {};
+
+    renderStart();
+    loadHistory();
+
+    function setStatus(msg) { document.getElementById('test-status').textContent = msg; }
+    function openOverlay() { overlay.classList.remove('opacity-0', 'pointer-events-none'); overlay.classList.add('opacity-100', 'pointer-events-auto'); }
+    function closeOverlay() { overlay.classList.remove('opacity-100', 'pointer-events-auto'); overlay.classList.add('opacity-0', 'pointer-events-none'); }
+
+    function renderStart() {
+      currentTest = null; answers = {};
+      submitBtn.disabled = true;
+      document.getElementById('question-nav').innerHTML = '';
+      const area = document.getElementById('test-area');
+      area.innerHTML = '';
+      const card = document.createElement('div');
+      card.className = 'glass-card p-10 rounded-xl';
+      card.innerHTML = '<h2 class="text-headline-md font-headline text-on-surface mb-2">AI Mock Test</h2>'
+        + '<p class="text-on-surface-variant/70 mb-6">Generate a fresh set of aptitude, reasoning, coding, and verbal questions.</p>'
+        + '<label class="block font-label text-xs text-on-surface-variant/60 uppercase mb-2">Difficulty</label>'
+        + '<select id="test-level" class="bg-surface-container-low border border-outline-variant/30 rounded-lg px-4 py-3 text-on-surface mb-6 w-full max-w-xs"><option value="basic">Basic</option><option value="advanced">Advanced</option></select>'
+        + '<div><button id="generate-test-btn" class="px-8 py-3 bg-primary text-on-primary rounded-lg font-headline font-semibold text-sm hover:bg-primary-container transition-all">Generate Test</button></div>';
+      area.appendChild(card);
+      document.getElementById('generate-test-btn').addEventListener('click', generate);
+      setStatus('Generate a test to begin.');
+    }
+
+    async function generate() {
+      const btn = document.getElementById('generate-test-btn');
+      const level = document.getElementById('test-level').value;
+      setLoading(btn, true, 'Generating…');
+      try {
+        currentTest = await apiFetch('/mock-tests/generate', { method: 'POST', body: JSON.stringify({ level }) });
+        answers = {};
+        renderTest(currentTest);
+        submitBtn.disabled = false;
+      } catch (err) {
+        toastError(err);
+        setLoading(btn, false);
+      }
+    }
+
+    function renderTest(test) {
+      const area = document.getElementById('test-area');
+      area.innerHTML = '';
+      setDemoBadge(area, test.is_demo);
+      const nav = document.getElementById('question-nav');
+      nav.innerHTML = '';
+      let qNum = 0;
+      const sections = test.sections || {};
+      Object.keys(sections).forEach((sectionName) => {
+        const secWrap = document.createElement('div');
+        const secTitle = document.createElement('h3');
+        secTitle.className = 'font-headline text-on-surface text-sm font-medium uppercase tracking-widest mb-4 text-primary';
+        secTitle.textContent = sectionName;
+        secWrap.appendChild(secTitle);
+        (sections[sectionName] || []).forEach((q) => {
+          qNum++;
+          const card = document.createElement('div');
+          card.className = 'glass-card p-6 rounded-xl mb-6 relative overflow-hidden';
+          card.id = 'q-' + q.id;
+          const label = document.createElement('div');
+          label.className = 'flex items-center gap-3 mb-4';
+          label.innerHTML = '<span class="font-label text-primary bg-primary/10 px-3 py-1 rounded border border-primary/20 text-xs">Question ' + qNum + '</span><span class="text-on-surface-variant/60 text-xs uppercase">' + sectionName + '</span>';
+          card.appendChild(label);
+          const h = document.createElement('h2');
+          h.className = 'text-body-lg font-headline leading-relaxed text-on-surface mb-6';
+          h.textContent = q.question_text;
+          card.appendChild(h);
+          const opts = document.createElement('div');
+          opts.className = 'space-y-3';
+          (q.options || []).forEach((optText, idx) => {
+            const letter = String.fromCharCode(65 + idx);
+            const ob = document.createElement('button');
+            ob.type = 'button';
+            ob.className = 'option-btn w-full text-left p-4 rounded-lg glass-card group transition-all hover:bg-primary/5 active:scale-[0.99] border border-outline-variant/10 flex items-center gap-4';
+            const lspan = document.createElement('span');
+            lspan.className = 'opt-letter w-8 h-8 rounded border border-outline-variant/30 flex items-center justify-center font-label text-xs text-on-surface-variant';
+            lspan.textContent = letter;
+            const tspan = document.createElement('span');
+            tspan.className = 'text-body-md text-on-surface-variant';
+            tspan.textContent = optText;
+            ob.appendChild(lspan); ob.appendChild(tspan);
+            ob.addEventListener('click', () => {
+              answers[q.id] = letter;
+              opts.querySelectorAll('.option-btn').forEach((b) => {
+                b.classList.remove('border-primary', 'bg-primary/5');
+                b.querySelector('.opt-letter').classList.remove('border-primary', 'text-primary');
+                b.querySelector('.opt-letter').classList.add('border-outline-variant/30', 'text-on-surface-variant');
+              });
+              ob.classList.add('border-primary', 'bg-primary/5');
+              lspan.classList.add('border-primary', 'text-primary');
+              lspan.classList.remove('border-outline-variant/30', 'text-on-surface-variant');
+              updateStatus();
+            });
+            opts.appendChild(ob);
+          });
+          card.appendChild(opts);
+          secWrap.appendChild(card);
+
+          const navBtn = document.createElement('button');
+          navBtn.className = 'h-10 rounded text-[11px] font-label transition-all flex items-center justify-center border border-outline-variant/10 bg-surface-container-lowest text-on-surface-variant/60 hover:border-primary';
+          navBtn.textContent = String(qNum).padStart(2, '0');
+          navBtn.addEventListener('click', () => card.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+          nav.appendChild(navBtn);
         });
+        area.appendChild(secWrap);
+      });
+      window._totalQuestions = qNum;
+      updateStatus();
+    }
 
-        closeResults.addEventListener('click', () => {
-            resultsOverlay.classList.remove('opacity-100', 'pointer-events-auto');
-            resultsOverlay.classList.add('opacity-0', 'pointer-events-none');
+    function updateStatus() {
+      const answered = Object.keys(answers).length;
+      setStatus(answered + ' of ' + (window._totalQuestions || 0) + ' answered');
+    }
+
+    async function submit() {
+      if (!currentTest) return;
+      setLoading(submitBtn, true, 'Submitting…');
+      try {
+        const res = await apiFetch('/mock-tests/' + currentTest.id + '/submit', { method: 'POST', body: JSON.stringify({ answers }) });
+        renderResults(res);
+        openOverlay();
+        toastSuccess('Test submitted.');
+        loadHistory();
+      } catch (err) { toastError(err); }
+      finally { setLoading(submitBtn, false); }
+    }
+
+    function renderResults(res) {
+      document.getElementById('result-score').textContent = Math.round(res.overall_score) + '%';
+      const grid = document.getElementById('result-sections');
+      grid.innerHTML = '';
+      const scores = res.section_scores || {};
+      Object.keys(scores).forEach((name) => {
+        const tile = document.createElement('div');
+        tile.className = 'p-4 bg-surface-container-low rounded-xl border border-outline-variant/10';
+        const l = document.createElement('span');
+        l.className = 'text-xs font-label text-on-surface-variant/40 block mb-1 uppercase';
+        l.textContent = name;
+        const v = document.createElement('span');
+        v.className = 'text-2xl font-headline text-primary';
+        v.textContent = Math.round(scores[name]) + '%';
+        tile.appendChild(l); tile.appendChild(v);
+        grid.appendChild(tile);
+      });
+    }
+
+    async function loadHistory() {
+      const panel = document.getElementById('history-panel');
+      try {
+        const items = await apiFetch('/mock-tests/history');
+        panel.innerHTML = '';
+        const title = document.createElement('h3');
+        title.className = 'font-headline text-on-surface text-xs font-medium uppercase tracking-widest mb-3';
+        title.textContent = 'History';
+        panel.appendChild(title);
+        if (!items || !items.length) { panel.appendChild(emptyState('No attempts yet.', 'history')); return; }
+        items.forEach((a) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-lg bg-surface-container-lowest border border-outline-variant/10 flex justify-between items-center';
+          const left = document.createElement('span');
+          left.className = 'text-xs text-on-surface-variant capitalize';
+          left.textContent = a.level + ' • ' + formatDate(a.created_at);
+          const right = document.createElement('span');
+          right.className = 'text-primary text-xs font-label';
+          right.textContent = Math.round(a.overall_score) + '%';
+          row.appendChild(left); row.appendChild(right);
+          panel.appendChild(row);
         });
-
-        // Simple Countdown Timer
-        let time = 14 * 60 + 22;
-        const timerDisplay = document.getElementById('timer');
-        setInterval(() => {
-            if (time > 0) {
-                time--;
-                const m = Math.floor(time / 60);
-                const s = time % 60;
-                timerDisplay.textContent = `${m}:${s.toString().padStart(2, '0')}`;
-            }
-        }, 1000);
-    </script>
+      } catch (err) { /* non-fatal */ }
+    }
+  }
+</script>
 </body></html>

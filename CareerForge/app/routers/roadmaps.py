@@ -27,6 +27,7 @@ def _to_response(roadmap) -> RoadmapResponse:
         estimated_duration_weeks=roadmap.estimated_duration_weeks,
         steps=[RoadmapStep(**step) for step in roadmap.steps],
         goals=roadmap.goals,
+        is_demo=getattr(roadmap, "is_demo", False),
         created_at=roadmap.created_at,
     )
 

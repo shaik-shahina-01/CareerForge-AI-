@@ -22,6 +22,7 @@ def _to_response(analysis) -> ResumeAnalysisResponse:
         matched_keywords=analysis.matched_keywords or [],
         summary=analysis.summary,
         job_description=analysis.job_description,
+        is_demo=getattr(analysis, "is_demo", False),
         created_at=analysis.created_at,
     )
 

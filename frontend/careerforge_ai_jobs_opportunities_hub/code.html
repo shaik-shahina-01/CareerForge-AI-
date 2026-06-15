@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jobs &amp; Internships | CareerForge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+  body { background-color:#151310; color:#e8e1dc; font-family:'Inter',sans-serif; overflow-x:hidden; }
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24; vertical-align:middle; }
+  .glass-card { background:rgba(30,27,24,0.8); backdrop-filter:blur(12px); border:1px solid rgba(214,185,140,0.1); position:relative; overflow:hidden; transition:border-color .3s; }
+  .glass-card:hover { border-color:rgba(214,185,140,0.35); }
+  .hero-aura { background:radial-gradient(circle at 50% 0%, rgba(214,185,140,0.10), transparent 55%); }
+</style>
+<script id="tailwind-config">tailwind.config = {darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#d0c5b7","surface-container-low":"#1e1b18","on-primary":"#3f2d0c",outline:"#998f83","surface-variant":"#373431","primary-container":"#d6b98c","secondary-container":"#594321","on-secondary-container":"#cfb086",primary:"#f3d5a6",secondary:"#e1c296",background:"#151310","error-container":"#93000a","outline-variant":"#4d463b","surface-container":"#221f1c","surface-container-high":"#2c2926",surface:"#151310","on-surface":"#e8e1dc",error:"#ffb4ab","surface-container-lowest":"#100e0b"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{gutter:"24px","margin-desktop":"64px","container-max":"1440px","margin-mobile":"20px"},fontFamily:{"label-caps":["JetBrains Mono"],"body-md":["Inter"],"body-lg":["Inter"],"display-lg":["Hanken Grotesk"],"display-lg-mobile":["Hanken Grotesk"],"headline-md":["Hanken Grotesk"]}}}}</script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/80 backdrop-blur-md shadow-sm border-b border-outline-variant/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+<h1 class="font-display-lg text-[24px] text-primary tracking-tight">CareerForge AI</h1>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_home_dashboard_refined/code.html">Home</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_roadmap_navigation_refined/code.html">Roadmap</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_resume_analyzer_navigation_refined/code.html">Resume</a>
+<a class="font-body-md text-primary font-bold border-b-2 border-primary pb-1" href="../careerforge_ai_jobs_opportunities_hub/code.html">Jobs</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_live_test_interface_results/code.html">Mock Tests</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors text-sm" href="../careerforge_ai_application_tracker_analytics/code.html">Applications</a>
+<button id="logout-btn" title="Log out" class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary p-2 rounded-full">logout</button>
+</div>
+</header>
+
+<main class="pt-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto pb-20">
+<!-- Hero -->
+<section class="hero-aura text-center py-12 md:py-16">
+<span class="inline-block font-label-caps text-[11px] tracking-[0.2em] text-primary uppercase border border-primary/30 rounded-full px-4 py-1 mb-6">AI-Powered Talent Network</span>
+<h2 class="font-display-lg text-[40px] md:text-[56px] text-on-surface tracking-tight leading-tight">Jobs, Internships &amp; <span class="text-primary italic">Referrals</span></h2>
+<p class="font-body-md text-on-surface-variant max-w-xl mx-auto mt-4">Discover opportunities, apply in one click, and track your career journey through our executive-tier talent ecosystem.</p>
+<div class="flex flex-wrap justify-center gap-4 mt-8">
+<a href="#listings" class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-caps text-[12px] hover:brightness-110 transition-all">Explore Opportunities</a>
+<button id="post-job-toggle" class="border border-outline-variant text-on-surface px-6 py-3 rounded-full font-label-caps text-[12px] hover:border-primary/60 transition-all">Post a Job</button>
+<a href="../careerforge_ai_application_tracker_analytics/code.html" class="border border-outline-variant text-on-surface px-6 py-3 rounded-full font-label-caps text-[12px] hover:border-primary/60 transition-all">Track Applications</a>
+</div>
+</section>
+
+<!-- Post a Job (hidden by default) -->
+<section id="post-job-section" class="glass-card rounded-xl p-gutter mb-gutter hidden">
+<h3 class="font-headline-md text-[20px] text-primary mb-6">Post a Job or Internship</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<input id="job-title" type="text" placeholder="Job title" class="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary"/>
+<input id="job-company" type="text" placeholder="Company name" class="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary"/>
+<input id="job-location" type="text" placeholder="Location" class="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary"/>
+<div class="grid grid-cols-2 gap-4">
+<select id="job-type" class="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary">
+<option value="job">Job</option>
+<option value="internship">Internship</option>
+</select>
+<select id="job-mode" class="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary">
+<option value="remote">Remote</option>
+<option value="offline">Offline</option>
+</select>
+</div>
+<textarea id="job-description" rows="3" placeholder="Description (min 10 characters)" class="md:col-span-2 bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary"></textarea>
+</div>
+<div class="flex gap-3 mt-4">
+<button id="post-job-btn" class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-caps text-[12px] hover:brightness-110 transition-all">Publish Listing</button>
+<button id="post-job-cancel" class="border border-outline-variant text-on-surface-variant px-6 py-3 rounded-full font-label-caps text-[12px] hover:border-primary/60 transition-all">Cancel</button>
+</div>
+</section>
+
+<!-- Filter Bar -->
+<section class="glass-card rounded-xl p-gutter mb-gutter">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+<div>
+<label class="font-label-caps text-[11px] text-on-surface-variant uppercase block mb-2">Search (Location)</label>
+<input id="filter-location" type="text" placeholder="City, country or 'Remote'" class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary"/>
+</div>
+<div>
+<label class="font-label-caps text-[11px] text-on-surface-variant uppercase block mb-2">Type</label>
+<div id="type-tabs" class="flex gap-2">
+<button data-type="" class="type-tab flex-1 px-4 py-3 rounded-lg border border-primary text-primary bg-primary/10 text-sm transition-all">All</button>
+<button data-type="job" class="type-tab flex-1 px-4 py-3 rounded-lg border border-outline-variant text-on-surface-variant text-sm hover:border-primary/50 transition-all">Jobs</button>
+<button data-type="internship" class="type-tab flex-1 px-4 py-3 rounded-lg border border-outline-variant text-on-surface-variant text-sm hover:border-primary/50 transition-all">Internships</button>
+</div>
+</div>
+<div>
+<label class="font-label-caps text-[11px] text-on-surface-variant uppercase block mb-2">Mode</label>
+<div id="mode-tabs" class="flex gap-2">
+<button data-mode="" class="mode-tab flex-1 px-4 py-3 rounded-lg border border-primary text-primary bg-primary/10 text-sm transition-all">Any</button>
+<button data-mode="remote" class="mode-tab flex-1 px-4 py-3 rounded-lg border border-outline-variant text-on-surface-variant text-sm hover:border-primary/50 transition-all">Remote</button>
+<button data-mode="offline" class="mode-tab flex-1 px-4 py-3 rounded-lg border border-outline-variant text-on-surface-variant text-sm hover:border-primary/50 transition-all">Offline</button>
+</div>
+</div>
+</div>
+<button id="apply-filters" class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-caps text-[12px] hover:brightness-110 transition-all">Apply Filters</button>
+</section>
+
+<!-- Listings -->
+<section id="listings">
+<div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter"></div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-surface-container-lowest border-t border-outline-variant/5">
+<p class="font-body-md text-[12px] text-on-surface-variant">© 2024 CareerForge AI. The Silent Architect.</p>
+</footer>
+
+<script src="../api.js"></script>
+<script>
+  if (requireAuth()) initJobsPage();
+
+  function initJobsPage() {
+    document.getElementById('logout-btn').addEventListener('click', logout);
+
+    let filterType = '';
+    let filterMode = '';
+
+    // Post a job toggle
+    const postSection = document.getElementById('post-job-section');
+    document.getElementById('post-job-toggle').addEventListener('click', () => postSection.classList.toggle('hidden'));
+    document.getElementById('post-job-cancel').addEventListener('click', () => postSection.classList.add('hidden'));
+    document.getElementById('post-job-btn').addEventListener('click', postJob);
+
+    // Tabs
+    const activeCls = ['border-primary', 'text-primary', 'bg-primary/10'];
+    const idleCls = ['border-outline-variant', 'text-on-surface-variant', 'hover:border-primary/50'];
+    function wireTabs(selector, onSelect) {
+      const tabs = Array.from(document.querySelectorAll(selector));
+      tabs.forEach((t) => t.addEventListener('click', () => {
+        tabs.forEach((x) => { x.classList.remove(...activeCls); x.classList.add(...idleCls); });
+        t.classList.remove(...idleCls); t.classList.add(...activeCls);
+        onSelect(t);
+      }));
+    }
+    wireTabs('.type-tab', (t) => { filterType = t.dataset.type; });
+    wireTabs('.mode-tab', (t) => { filterMode = t.dataset.mode; });
+
+    document.getElementById('apply-filters').addEventListener('click', loadJobs);
+    document.getElementById('filter-location').addEventListener('keydown', (e) => { if (e.key === 'Enter') loadJobs(); });
+
+    loadJobs();
+
+    function appliedJobs() {
+      try { return JSON.parse(localStorage.getItem('cf_applied_jobs') || '[]'); }
+      catch (e) { return []; }
+    }
+    function markApplied(id) {
+      const list = appliedJobs();
+      if (!list.includes(id)) { list.push(id); localStorage.setItem('cf_applied_jobs', JSON.stringify(list)); }
+    }
+
+    async function loadJobs() {
+      const grid = document.getElementById('jobs-grid');
+      grid.innerHTML = '<div class="cf-empty-state" style="grid-column:1/-1"><span class="cf-spinner" style="width:22px;height:22px;border:2px solid #f3d5a6;border-right-color:transparent;border-radius:50%;display:inline-block;animation:cf-spin .6s linear infinite;"></span><p>Loading opportunities…</p></div>';
+      const params = new URLSearchParams();
+      if (filterType) params.set('type', filterType);
+      if (filterMode) params.set('mode', filterMode);
+      const loc = document.getElementById('filter-location').value.trim();
+      if (loc) params.set('location', loc);
+      const qs = params.toString();
+      try {
+        const jobs = await apiFetch('/jobs' + (qs ? '?' + qs : ''));
+        renderJobs(jobs);
+      } catch (err) {
+        toastError(err);
+        grid.innerHTML = '';
+        grid.appendChild(emptyState('Could not load opportunities.', 'error'));
+      }
+    }
+
+    function renderJobs(jobs) {
+      const grid = document.getElementById('jobs-grid');
+      grid.innerHTML = '';
+      if (!jobs || !jobs.length) {
+        const es = emptyState('No opportunities match your filters yet.', 'work_off');
+        es.style.gridColumn = '1/-1';
+        grid.appendChild(es);
+        return;
+      }
+      const applied = appliedJobs();
+      jobs.forEach((job) => {
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-xl p-gutter flex flex-col';
+
+        const tag = document.createElement('div');
+        tag.className = 'flex justify-between items-center mb-4';
+        const typeChip = document.createElement('span');
+        typeChip.className = 'font-label-caps text-[10px] uppercase px-2 py-1 rounded bg-primary/10 text-primary border border-primary/20';
+        typeChip.textContent = job.type;
+        const posted = document.createElement('span');
+        posted.className = 'text-[11px] text-on-surface-variant';
+        posted.textContent = formatDate(job.created_at);
+        tag.appendChild(typeChip); tag.appendChild(posted);
+        card.appendChild(tag);
+
+        const title = document.createElement('h3');
+        title.className = 'font-headline-md text-[20px] text-on-surface mb-1';
+        title.textContent = job.title;
+        card.appendChild(title);
+
+        const company = document.createElement('p');
+        company.className = 'text-sm text-on-surface-variant mb-4';
+        company.textContent = job.company_name + ' • ' + job.location + ' (' + job.mode + ')';
+        card.appendChild(company);
+
+        const desc = document.createElement('p');
+        desc.className = 'text-sm text-on-surface-variant/80 mb-6 line-clamp-3 flex-1';
+        desc.textContent = job.description;
+        card.appendChild(desc);
+
+        const footer = document.createElement('div');
+        footer.className = 'flex items-center justify-between mt-auto';
+        const count = document.createElement('span');
+        count.className = 'text-[11px] text-on-surface-variant';
+        count.textContent = (job.application_count || 0) + ' applied';
+        const applyBtn = document.createElement('button');
+        const isApplied = applied.includes(job.id);
+        applyBtn.className = isApplied
+          ? 'px-5 py-2 rounded-full font-label-caps text-[11px] border border-primary/40 text-primary cursor-default'
+          : 'px-5 py-2 rounded-full font-label-caps text-[11px] bg-primary text-on-primary hover:brightness-110 transition-all';
+        applyBtn.textContent = isApplied ? 'Applied' : 'Apply Now';
+        applyBtn.disabled = isApplied;
+        if (!isApplied) {
+          applyBtn.addEventListener('click', async () => {
+            setLoading(applyBtn, true, 'Applying…');
+            try {
+              await apiFetch('/jobs/' + job.id + '/apply', { method: 'POST' });
+              markApplied(job.id);
+              toastSuccess('Application submitted.');
+              setLoading(applyBtn, false);
+              applyBtn.textContent = 'Applied';
+              applyBtn.disabled = true;
+              applyBtn.className = 'px-5 py-2 rounded-full font-label-caps text-[11px] border border-primary/40 text-primary cursor-default';
+            } catch (err) {
+              setLoading(applyBtn, false);
+              toastError(err);
+            }
+          });
+        }
+        footer.appendChild(count); footer.appendChild(applyBtn);
+        card.appendChild(footer);
+        grid.appendChild(card);
+      });
+    }
+
+    async function postJob() {
+      const btn = document.getElementById('post-job-btn');
+      const body = {
+        title: document.getElementById('job-title').value.trim(),
+        company_name: document.getElementById('job-company').value.trim(),
+        location: document.getElementById('job-location').value.trim(),
+        type: document.getElementById('job-type').value,
+        mode: document.getElementById('job-mode').value,
+        description: document.getElementById('job-description').value.trim(),
+      };
+      if (!body.title || !body.company_name || !body.location || body.description.length < 10) {
+        toastError(new Error('Please fill all fields (description min 10 characters).'));
+        return;
+      }
+      setLoading(btn, true, 'Publishing…');
+      try {
+        await apiFetch('/jobs', { method: 'POST', body: JSON.stringify(body) });
+        toastSuccess('Listing published.');
+        ['job-title', 'job-company', 'job-location', 'job-description'].forEach((id) => { document.getElementById(id).value = ''; });
+        document.getElementById('post-job-section').classList.add('hidden');
+        loadJobs();
+      } catch (err) { toastError(err); }
+      finally { setLoading(btn, false); }
+    }
+  }
+</script>
+</body></html>

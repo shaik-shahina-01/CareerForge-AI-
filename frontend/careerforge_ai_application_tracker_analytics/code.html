@@ -136,22 +136,15 @@
 <div class="flex justify-between items-center h-20 px-8 lg:px-16 max-w-[1440px] mx-auto">
 <div class="text-headline-md font-headline font-medium tracking-wider text-primary">CareerForge AI</div>
 <div class="hidden md:flex items-center space-gap-8 gap-x-8">
-<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a>
-<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Roadmap</a>
-<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Resume</a>
-<a class="font-label tracking-wide uppercase text-[12px] text-primary border-b-2 border-primary pb-1" href="#">Jobs</a>
-<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Hackathons</a>
-<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="#">Mock Tests</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_home_dashboard_refined/code.html">Home</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_roadmap_navigation_refined/code.html">Roadmap</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_resume_analyzer_navigation_refined/code.html">Resume</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_jobs_opportunities_hub/code.html">Jobs</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_live_test_interface_results/code.html">Mock Tests</a>
+<a class="font-label tracking-wide uppercase text-[12px] text-primary border-b-2 border-primary pb-1" href="../careerforge_ai_application_tracker_analytics/code.html">Applications</a>
 </div>
 <div class="flex items-center gap-6">
-<div class="relative">
-<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="notifications">notifications</span>
-<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
-</div>
-<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="settings">settings</span>
-<div class="w-10 h-10 rounded-full bg-surface-container border border-outline-variant/20 overflow-hidden">
-<img alt="Executive Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgZhHHFv5QN1OfkYKnVDX4-G2hdDPscxS8if9XHplrP_n_nsl7qfJSiEAbPbZC7kzbAZTehjqzKZI3qv9eMHCLuJf0zMXLRZraSARzpJQLlgw0_27VJN2KHaODxV65-6dK7hECe7fEB1OyRvjgLcGjlyF1sb0LvXL_2JWvt77yhzDxnBNk-KawK7rAYKD6f3_U1W6vGaw6oL7w7ul8RgArXfDrFrjcDxjNLWcVVSDgrr3x_7qTrTod2O6Rdv8gY2xtECIcaxgVxtA"/>
-</div>
+<button id="logout-btn" title="Log out" class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">logout</button>
 </div>
 </div>
 </nav>
@@ -166,48 +159,39 @@
 <div class="glass-card p-6 rounded-xl flex items-center justify-between">
 <div>
 <p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">Total Applications</p>
-<h3 class="text-3xl font-display font-medium text-primary">42</h3>
+<h3 id="stat-total" class="text-3xl font-display font-medium text-primary">0</h3>
 </div>
-<div class="relative w-16 h-16 flex items-center justify-center">
-<svg class="w-full h-full transform -rotate-90">
-<circle class="text-surface-container-highest" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
-<circle class="text-primary" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="40" stroke-width="4"></circle>
-</svg>
-<span class="absolute text-[10px] font-label text-primary">75%</span>
-</div>
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">work_history</span>
 </div>
 <div class="glass-card p-6 rounded-xl flex items-center justify-between">
 <div>
-<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">Interview Calls</p>
-<h3 class="text-3xl font-display font-medium text-secondary">12</h3>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">Remote</p>
+<h3 id="stat-remote" class="text-3xl font-display font-medium text-secondary">0</h3>
 </div>
-<div class="w-16 h-8 flex items-end gap-1">
-<div class="w-2 bg-secondary/20 h-4 rounded-t-sm"></div>
-<div class="w-2 bg-secondary/40 h-6 rounded-t-sm"></div>
-<div class="w-2 bg-secondary/60 h-5 rounded-t-sm"></div>
-<div class="w-2 bg-secondary h-8 rounded-t-sm"></div>
-</div>
+<span class="material-symbols-outlined text-secondary text-4xl">cloud</span>
 </div>
 <div class="glass-card p-6 rounded-xl flex items-center justify-between">
 <div>
-<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">Offers Received</p>
-<h3 class="text-3xl font-display font-medium text-primary">03</h3>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">On-site</p>
+<h3 id="stat-offline" class="text-3xl font-display font-medium text-primary">0</h3>
 </div>
-<span class="material-symbols-outlined text-primary text-4xl" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="material-symbols-outlined text-primary text-4xl">apartment</span>
 </div>
 <div class="glass-card p-6 rounded-xl flex items-center justify-between">
 <div>
-<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">Selection Rate</p>
-<h3 class="text-3xl font-display font-medium text-on-surface">28%</h3>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-1">Companies</p>
+<h3 id="stat-companies" class="text-3xl font-display font-medium text-on-surface">0</h3>
 </div>
-<div class="text-green-400 flex items-center text-sm font-label">
-<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
-<span>+4%</span>
-</div>
+<span class="material-symbols-outlined text-on-surface text-4xl">domain</span>
 </div>
 </section>
-<div class="grid grid-cols-12 gap-8">
-<!-- Kanban Board -->
+<!-- Applied Opportunities -->
+<section class="mb-12">
+<h2 class="font-headline text-2xl font-medium text-on-surface mb-6">Your Applications</h2>
+<div id="apps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+</section>
+<div class="grid grid-cols-12 gap-8 hidden" id="legacy-board">
+<!-- Kanban Board (legacy mock layout, hidden) -->
 <div class="col-span-12 xl:col-span-9">
 <div class="flex overflow-x-auto gap-6 pb-6 kanban-column">
 <!-- Column: Saved -->
@@ -480,16 +464,89 @@
 </div>
 </footer>
 <!-- FAB (Suppressed on this deep dashboard view according to logic, but here as a placeholder for main intent) -->
+<script src="../api.js"></script>
 <script>
-        // Micro-interactions for Kanban cards
-        document.querySelectorAll('.glass-card').forEach(card => {
-            card.addEventListener('mousedown', function() {
-                this.style.transform = 'scale(0.98)';
-            });
-            card.addEventListener('mouseup', function() {
-                this.style.transform = 'translateY(-2px)';
-            });
-        });
+  if (requireAuth()) initTrackerPage();
+
+  function initTrackerPage() {
+    document.getElementById('logout-btn').addEventListener('click', logout);
+    loadApplications();
+
+    function appliedJobs() {
+      try { return JSON.parse(localStorage.getItem('cf_applied_jobs') || '[]'); }
+      catch (e) { return []; }
+    }
+
+    async function loadApplications() {
+      const grid = document.getElementById('apps-grid');
+      const ids = appliedJobs();
+      if (!ids.length) {
+        grid.innerHTML = '';
+        const es = emptyState('You haven\u2019t applied to any opportunities yet.', 'work_off');
+        es.style.gridColumn = '1/-1';
+        grid.appendChild(es);
+        return;
+      }
+      grid.innerHTML = '<div class="cf-empty-state" style="grid-column:1/-1"><span class="cf-spinner" style="width:22px;height:22px;border:2px solid #f3d5a6;border-right-color:transparent;border-radius:50%;display:inline-block;animation:cf-spin .6s linear infinite;"></span><p>Loading your applications…</p></div>';
+      const results = await Promise.all(ids.map((id) => apiFetch('/jobs/' + id).catch(() => null)));
+      const jobs = results.filter(Boolean);
+      renderStats(jobs);
+      renderApps(jobs);
+    }
+
+    function renderStats(jobs) {
+      document.getElementById('stat-total').textContent = jobs.length;
+      document.getElementById('stat-remote').textContent = jobs.filter((j) => j.mode === 'remote').length;
+      document.getElementById('stat-offline').textContent = jobs.filter((j) => j.mode === 'offline').length;
+      document.getElementById('stat-companies').textContent = new Set(jobs.map((j) => j.company_name)).size;
+    }
+
+    function renderApps(jobs) {
+      const grid = document.getElementById('apps-grid');
+      grid.innerHTML = '';
+      if (!jobs.length) {
+        const es = emptyState('Your applied opportunities are no longer available.', 'info');
+        es.style.gridColumn = '1/-1';
+        grid.appendChild(es);
+        return;
+      }
+      jobs.forEach((job) => {
+        const card = document.createElement('div');
+        card.className = 'glass-card p-6 rounded-xl border-l-4 border-l-primary';
+        const top = document.createElement('div');
+        top.className = 'flex justify-between items-start mb-3';
+        const typeChip = document.createElement('span');
+        typeChip.className = 'font-label text-[10px] uppercase px-2 py-1 rounded bg-primary/10 text-primary border border-primary/20';
+        typeChip.textContent = job.type;
+        const modeChip = document.createElement('span');
+        modeChip.className = 'font-label text-[10px] uppercase px-2 py-1 rounded bg-surface-container text-on-surface-variant';
+        modeChip.textContent = job.mode;
+        top.appendChild(typeChip); top.appendChild(modeChip);
+        card.appendChild(top);
+
+        const title = document.createElement('h5');
+        title.className = 'font-headline text-lg text-on-surface mb-1';
+        title.textContent = job.title;
+        card.appendChild(title);
+
+        const company = document.createElement('p');
+        company.className = 'text-sm text-on-surface-variant mb-4';
+        company.textContent = job.company_name + ' \u2022 ' + job.location;
+        card.appendChild(company);
+
+        const meta = document.createElement('div');
+        meta.className = 'flex items-center justify-between text-[11px] text-outline';
+        const applied = document.createElement('span');
+        applied.className = 'flex items-center gap-1 text-primary';
+        applied.innerHTML = '<span class="status-dot bg-primary"></span><span>Applied</span>';
+        const posted = document.createElement('span');
+        posted.textContent = 'Posted ' + formatDate(job.created_at);
+        meta.appendChild(applied); meta.appendChild(posted);
+        card.appendChild(meta);
+        grid.appendChild(card);
+      });
+    }
+  }
 
         // Atmospheric shimmer logic or dynamic data could be added here
     </script>

@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     anthropic_api_key: str = ""
     ai_provider: Literal["openai", "anthropic"] = "openai"
+    demo_mode: bool = False
 
     smtp_host: str = "smtp.gmail.com"
     smtp_port: int = 587

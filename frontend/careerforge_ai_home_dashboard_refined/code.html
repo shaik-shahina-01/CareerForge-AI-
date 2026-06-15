@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Home | CareerForge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+  body { background-color:#151310; color:#e8e1dc; font-family:'Inter',sans-serif; overflow-x:hidden; }
+  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24; vertical-align:middle; }
+  .glass-card { background:rgba(30,27,24,0.8); backdrop-filter:blur(12px); border:1px solid rgba(214,185,140,0.1); position:relative; overflow:hidden; transition:border-color .3s; }
+  .glass-card:hover { border-color:rgba(214,185,140,0.35); }
+  .glass-card::before { content:""; position:absolute; top:0; left:0; width:100%; height:1px; background:linear-gradient(90deg, rgba(214,185,140,0.3), transparent); }
+  .hero-aura { background:radial-gradient(circle at 30% 20%, rgba(214,185,140,0.10), transparent 55%); }
+  .metric-line { height:2px; background:linear-gradient(90deg,#d6b98c,transparent); }
+</style>
+<script id="tailwind-config">tailwind.config = {darkMode:"class",theme:{extend:{colors:{"on-surface-variant":"#d0c5b7","surface-container-low":"#1e1b18","on-primary":"#3f2d0c",outline:"#998f83","surface-variant":"#373431","primary-container":"#d6b98c","secondary-container":"#594321","on-secondary-container":"#cfb086",primary:"#f3d5a6",background:"#151310","error-container":"#93000a","outline-variant":"#4d463b","surface-container":"#221f1c","surface-container-high":"#2c2926",surface:"#151310","on-surface":"#e8e1dc",error:"#ffb4ab","surface-container-lowest":"#100e0b"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{gutter:"24px","margin-desktop":"64px","container-max":"1440px","margin-mobile":"20px"},fontFamily:{"label-caps":["JetBrains Mono"],"body-md":["Inter"],"body-lg":["Inter"],"display-lg":["Hanken Grotesk"],"display-lg-mobile":["Hanken Grotesk"],"headline-md":["Hanken Grotesk"]}}}}</script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 bg-surface/80 backdrop-blur-md shadow-sm border-b border-outline-variant/10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+<h1 class="font-display-lg text-[24px] text-primary tracking-tight">CareerForge AI</h1>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-body-md text-primary font-bold border-b-2 border-primary pb-1" href="../careerforge_ai_home_dashboard_refined/code.html">Home</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_roadmap_navigation_refined/code.html">Roadmap</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_resume_analyzer_navigation_refined/code.html">Resume</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_jobs_opportunities_hub/code.html">Jobs</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="../careerforge_ai_live_test_interface_results/code.html">Mock Tests</a>
+</nav>
+<div class="flex items-center gap-4">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors text-sm" href="../careerforge_ai_application_tracker_analytics/code.html">Applications</a>
+<button id="logout-btn" title="Log out" class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary p-2 rounded-full">logout</button>
+</div>
+</header>
+
+<main class="pt-24">
+<!-- Hero -->
+<section class="hero-aura px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-16 md:py-24">
+<p class="font-label-caps text-[12px] tracking-[0.2em] text-on-surface-variant uppercase mb-4">The Silent Architect</p>
+<h2 class="font-display-lg text-[40px] md:text-[56px] text-primary tracking-tight leading-tight">CAREERFORGE AI</h2>
+<p class="font-headline-md text-[22px] text-on-surface mt-2 mb-4">Forge Your Future with AI.</p>
+<p class="font-body-md text-on-surface-variant max-w-xl mb-8">Personalized career roadmaps, ATS resume optimization, mock interviews, and AI-powered guidance designed for the executive-tier professional.</p>
+<div class="flex flex-wrap gap-4">
+<a href="../careerforge_ai_roadmap_navigation_refined/code.html" class="bg-primary text-on-primary px-7 py-3 rounded-full font-label-caps text-[12px] tracking-widest hover:brightness-110 transition-all">START JOURNEY</a>
+<a href="../careerforge_ai_resume_analyzer_navigation_refined/code.html" class="border border-primary/40 text-primary px-7 py-3 rounded-full font-label-caps text-[12px] tracking-widest hover:bg-primary/10 transition-all">ANALYZE RESUME</a>
+</div>
+</section>
+
+<!-- Ecosystem capabilities -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-12">
+<div class="text-center mb-10">
+<h3 class="font-headline-md text-[24px] text-primary">Ecosystem Capabilities</h3>
+<p class="font-label-caps text-[11px] tracking-[0.15em] text-on-surface-variant uppercase mt-1">Premium Tools for Career Acceleration</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<a href="../careerforge_ai_roadmap_navigation_refined/code.html" class="glass-card rounded-xl p-gutter block">
+<span class="material-symbols-outlined text-primary text-2xl mb-4 block">map</span>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-2">AI Career Roadmaps</h4>
+<p class="text-sm text-on-surface-variant">Strategic multi-year planning powered by labor market intelligence.</p>
+</a>
+<a href="../careerforge_ai_resume_analyzer_navigation_refined/code.html" class="glass-card rounded-xl p-gutter block">
+<span class="material-symbols-outlined text-primary text-2xl mb-4 block">description</span>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-2">Resume Analyzer</h4>
+<p class="text-sm text-on-surface-variant">Deep semantic analysis of your career narrative and experience.</p>
+</a>
+<a href="../careerforge_ai_resume_analyzer_navigation_refined/code.html" class="glass-card rounded-xl p-gutter block">
+<span class="material-symbols-outlined text-primary text-2xl mb-4 block">leaderboard</span>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-2">ATS Score</h4>
+<p class="text-sm text-on-surface-variant">Benchmark your resume against enterprise-grade ATS algorithms.</p>
+</a>
+<a href="../careerforge_ai_live_test_interface_results/code.html" class="glass-card rounded-xl p-gutter block">
+<span class="material-symbols-outlined text-primary text-2xl mb-4 block">psychology</span>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-2">Mock Interviews</h4>
+<p class="text-sm text-on-surface-variant">Role-specific behavioral and technical interview simulations.</p>
+</a>
+<a href="../careerforge_ai_live_test_interface_results/code.html" class="glass-card rounded-xl p-gutter block">
+<span class="material-symbols-outlined text-primary text-2xl mb-4 block">military_tech</span>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-2">Skill Assessment</h4>
+<p class="text-sm text-on-surface-variant">Validate your expertise with AI-driven technical evaluations.</p>
+</a>
+<a href="../careerforge_ai_jobs_opportunities_hub/code.html" class="glass-card rounded-xl p-gutter block">
+<span class="material-symbols-outlined text-primary text-2xl mb-4 block">work</span>
+<h4 class="font-headline-md text-[18px] text-on-surface mb-2">Jobs &amp; Internships</h4>
+<p class="text-sm text-on-surface-variant">Curated high-impact opportunities matched to your profile.</p>
+</a>
+</div>
+</section>
+
+<!-- Performance metrics -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-12">
+<h3 class="font-headline-md text-[22px] text-on-surface mb-1">Performance Metrics</h3>
+<div class="metric-line w-24 mb-8"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="glass-card rounded-xl p-gutter">
+<p class="font-label-caps text-[10px] tracking-[0.15em] text-on-surface-variant uppercase mb-2">Roadmaps</p>
+<p id="metric-roadmaps" class="font-display-lg text-[32px] text-primary">—</p>
+</div>
+<div class="glass-card rounded-xl p-gutter">
+<p class="font-label-caps text-[10px] tracking-[0.15em] text-on-surface-variant uppercase mb-2">ATS Analyses</p>
+<p id="metric-analyses" class="font-display-lg text-[32px] text-primary">—</p>
+</div>
+<div class="glass-card rounded-xl p-gutter">
+<p class="font-label-caps text-[10px] tracking-[0.15em] text-on-surface-variant uppercase mb-2">Tests Taken</p>
+<p id="metric-tests" class="font-display-lg text-[32px] text-primary">—</p>
+</div>
+<div class="glass-card rounded-xl p-gutter">
+<p class="font-label-caps text-[10px] tracking-[0.15em] text-on-surface-variant uppercase mb-2">Applications</p>
+<p id="metric-applications" class="font-display-lg text-[32px] text-primary">—</p>
+</div>
+</div>
+</section>
+
+<!-- Candidate card -->
+<section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-12">
+<div class="glass-card rounded-xl p-gutter flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">account_circle</span>
+</div>
+<div>
+<p class="font-headline-md text-[18px] text-on-surface" id="user-name">Welcome back</p>
+<p class="text-sm text-on-surface-variant" id="user-email">—</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div>
+<p class="font-label-caps text-[10px] tracking-[0.15em] text-on-surface-variant uppercase">Candidate ID</p>
+<p class="font-headline-md text-[18px] text-primary" id="candidate-id">CF-—</p>
+</div>
+<div>
+<p class="font-label-caps text-[10px] tracking-[0.15em] text-on-surface-variant uppercase">Member Since</p>
+<p class="font-headline-md text-[18px] text-on-surface" id="member-since">—</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="w-full py-8 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center bg-surface-container-lowest border-t border-outline-variant/5">
+<div class="flex flex-col gap-1 mb-4 md:mb-0">
+<p class="font-label-caps text-[11px] text-primary">CAREERFORGE AI</p>
+<p class="text-[12px] text-on-surface-variant">© 2024 CareerForge AI. The Silent Architect.</p>
+</div>
+</footer>
+
+<script src="../api.js"></script>
+<script>
+  if (!requireAuth()) {
+    // redirected to login
+  } else {
+    document.getElementById("logout-btn").addEventListener("click", logout);
+    loadDashboard();
+  }
+
+  async function loadDashboard() {
+    try {
+      const me = await apiFetch("/auth/me");
+      if (!me) return;
+      document.getElementById("user-name").textContent =
+        me.full_name ? `Welcome back, ${me.full_name}` : "Welcome back";
+      document.getElementById("user-email").textContent = me.email || "";
+      document.getElementById("candidate-id").textContent = "CF-" + String(me.id).padStart(5, "0");
+      document.getElementById("member-since").textContent = formatDate(me.created_at);
+    } catch (err) {
+      toastError(err);
+    }
+    loadMetrics();
+  }
+
+  async function loadMetrics() {
+    // Each metric loads independently so one failure doesn't blank the others.
+    const tasks = [
+      ["/roadmaps", "metric-roadmaps"],
+      ["/resume/analyses", "metric-analyses"],
+      ["/mock-tests/history", "metric-tests"],
+    ];
+    for (const [path, id] of tasks) {
+      try {
+        const data = await apiFetch(path);
+        document.getElementById(id).textContent = Array.isArray(data) ? data.length : "0";
+      } catch (e) {
+        document.getElementById(id).textContent = "0";
+      }
+    }
+    try {
+      const applied = JSON.parse(localStorage.getItem("cf_applied_jobs") || "[]");
+      document.getElementById("metric-applications").textContent = applied.length;
+    } catch (e) {
+      document.getElementById("metric-applications").textContent = "0";
+    }
+  }
+</script>
+</body></html>

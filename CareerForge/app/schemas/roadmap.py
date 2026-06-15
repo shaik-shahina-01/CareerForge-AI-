@@ -55,6 +55,7 @@ class RoadmapResponse(BaseModel):
     estimated_duration_weeks: int | None = None
     steps: list[RoadmapStep]
     goals: str | None = None
+    is_demo: bool = False
     created_at: datetime
 
 

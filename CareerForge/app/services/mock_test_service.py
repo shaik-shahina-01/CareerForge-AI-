@@ -1,10 +1,13 @@
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.models.mock_test import MockTest, TestAttempt
 from app.models.user import User
 from app.schemas.mock_test import MockTestGenerateRequest, MockTestSubmitRequest
 from app.utils.ai_client import generate_json_completion
 from app.utils.exceptions import BadRequestException, NotFoundException
+
+settings = get_settings()
 
 MOCK_TEST_SYSTEM_PROMPT = """You are an expert examiner and technical recruiter.
 Generate high-quality, challenging multiple-choice questions for career assessment.
@@ -90,6 +93,7 @@ Rules:
         db.add(mock_test)
         db.commit()
         db.refresh(mock_test)
+        mock_test.is_demo = settings.demo_mode
         return mock_test
 
     @staticmethod
